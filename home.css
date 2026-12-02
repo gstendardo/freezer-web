@@ -101,22 +101,22 @@
 .recipe p span { font-weight: 600; }
 .recipe .missing { margin: 0; color: #4B5B5B; }
 
-/* The foods, then the lines, then ✨ pops up where they meet, then the recipe (2.7 seconds).
-   The lines are uncovered from left to right, like a curtain: hidden until their turn in every browser.
-   ✨ grows without fading, so the lines never show through it. */
+/* Foods and ✨ first, then the lines reach ✨, it lights up, and the recipe comes out (about 2 seconds).
+   The lines are uncovered from left to right, like a curtain: hidden until their turn in every browser. */
 .waiting .foods li, .waiting .orb, .waiting .recipe, .waiting .threads { visibility: hidden; }
-@keyframes slide { from { opacity: 0; transform: translateX(-60px); } }
+@keyframes slide { from { opacity: 0; transform: translateX(-40px); } }
+@keyframes wake { from { opacity: 0; transform: scale(.6); } }
 @keyframes reach { from { clip-path: inset(0 75% 0 0); } to { clip-path: inset(0 56.7% 0 0); } }
-@keyframes wake { from { transform: scale(0); } 60% { transform: scale(1.15); } }
 @keyframes leave { from { clip-path: inset(0 56.7% 0 0); } to { clip-path: inset(0 42.3% 0 0); } }
-@keyframes serve { from { opacity: 0; transform: translate(-70px, -50%) scale(.85); } }
-.play .foods li { animation: slide .6s cubic-bezier(.2, .8, .2, 1) backwards; }
-.play .foods li:nth-child(2) { animation-delay: .15s; }
-.play .foods li:nth-child(3) { animation-delay: .3s; }
-.play .threads { animation: reach .7s ease-in-out .7s backwards; }
-.play .orb { animation: wake .7s ease-out 1.2s backwards; }
-.play .threads.out { animation: leave .4s ease-in-out 1.7s backwards; }
-.play .recipe { animation: serve .7s cubic-bezier(.2, .8, .2, 1) 2s backwards; }
+@keyframes pulse { 45% { transform: scale(1.14); box-shadow: 0 0 130px 12px rgb(43 207 206 / 90%); } }
+@keyframes serve { from { opacity: 0; transform: translate(-40px, -50%) scale(.94); } }
+.play .foods li { animation: slide .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+.play .foods li:nth-child(2) { animation-delay: .1s; }
+.play .foods li:nth-child(3) { animation-delay: .2s; }
+.play .orb { animation: wake .45s ease-out .15s backwards, pulse .6s ease-in-out 1.25s; }
+.play .threads { animation: reach .55s ease-in-out .75s backwards; }
+.play .threads.out { animation: leave .25s ease-out 1.55s backwards; }
+.play .recipe { animation: serve .5s cubic-bezier(.2, .8, .2, 1) 1.7s backwards; }
 
 /* 3. Sharing */
 .sharing { position: relative; overflow: hidden; background: #1C120A; }
