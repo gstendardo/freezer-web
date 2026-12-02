@@ -125,12 +125,33 @@
 .sharing-in { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 48px; min-height: max(100svh, 680px); padding: 72px clamp(24px, 5vw, 96px); }
 .sharing h2 { max-width: 12em; }
 .sharing .lead { margin: 0; color: #F1E6DA; }
-.phones { display: flex; align-self: center; gap: 20px; font-size: clamp(12px, 1vw, 16px); }
-.phone { --line: #DCE8E7; --secondary: #4B5B5B; --link: #0E7C7C; width: 17.5em; padding: 2.4em .8em 3em; border: .5em solid #16201F; border-radius: 2.6em; background: #F9FAFB; color: #16302F; box-shadow: 0 2em 4em -1em rgb(0 0 0 / 65%); }
-.phone .foods li, .phone .search { background: #FFFFFF; }
-.phone .foods li { grid-template-columns: 2.7em 1fr; }
+/* Two people, two phones, one list: she takes out a pack of peas, he sees that one is left. */
+.phones { display: flex; align-self: center; align-items: flex-start; gap: 2.2em; font-size: clamp(12px, 1vw, 16px); }
+.holder { display: flex; flex-direction: column; align-items: center; gap: 1.1em; }
+.holder p { display: flex; align-items: center; gap: .6em; margin: 0; padding: .35em 1.1em .35em .35em; border-radius: 3em; background: rgb(20 12 6 / 78%); color: #FFFFFF; font-size: max(1.05em, 13px); font-weight: 600; white-space: nowrap; }
+.holder img { width: 2.8em; height: 2.8em; border: 2px solid #FFFFFF; border-radius: 50%; }
+.phone { position: relative; width: 17.5em; overflow: hidden; padding: 2.9em .8em 1.4em; background: var(--screen); color: var(--text); box-shadow: 0 2em 4em -1em rgb(0 0 0 / 65%); }
+.phone .status { position: absolute; inset: 0 0 auto; padding: .35em 1.6em; background: var(--primary); color: #FFFFFF; font-size: .85em; font-weight: 600; }
+.phone .foods li, .phone .search, .phone .match { background: var(--card); }
+.phone .foods li, .phone .swiped > div { grid-template-columns: 2.7em minmax(0, 1fr); }
 .phone .date { display: none; }
-.phone + .phone { margin-top: 4em; margin-bottom: -4em; }
+.phone .match { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+
+.phone .match small { color: var(--text); font-size: 1em; font-weight: 700; }
+
+.her .phone { --screen: #F9FAFB; --card: #FFFFFF; --text: #16302F; --line: #DCE8E7; --secondary: #4B5B5B; --link: #0E7C7C; border: .5em solid #D9C3A5; border-radius: 2.8em; transform: rotate(-3deg); }
+.phone .foods .swiped { position: relative; display: block; overflow: hidden; padding: 0; border: 0; background: #CDEFEE; }
+.swiped > div { display: grid; align-items: center; gap: .5em; padding: .55em .8em; border: 1px solid; border-radius: .9em; transform: translateX(6.2em); }
+.take { position: absolute; inset: 0 auto 0 .8em; display: flex; align-items: center; gap: .3em; color: #0B6F6E; font-size: 1.05em; font-weight: 600; }
+.foods .take small { color: inherit; font-size: .76em; white-space: nowrap; }
+
+.him { margin-top: 3.2em; }
+.him .phone { --screen: #0E1615; --card: #18221F; --text: #E6EEED; --line: #2B3936; --secondary: #9AABA9; --link: #17B5B5; --primary: #139E9E; display: flex; flex-direction: column; height: 30em; padding-bottom: 0; border: .45em solid #050808; border-radius: 1.7em; outline: 1px solid rgb(255 255 255 / 22%); transform: rotate(3deg); }
+.search.typed { border-color: var(--primary); color: var(--text); }
+.search.typed::after { content: ""; display: inline-block; width: 1.5px; height: 1em; margin-left: 2px; background: var(--primary); vertical-align: -.15em; }
+.keyboard { display: grid; gap: .45em; margin: auto -.8em 0; padding: .7em .4em 2.2em; background: #1B2422; }
+.keyboard div { display: flex; justify-content: center; gap: .28em; }
+.keyboard i { width: 1.36em; padding: .42em 0; border-radius: .3em; background: #2E3D3A; font-style: normal; line-height: 1.2; text-align: center; }
 
 /* 4. Closing */
 .closing { position: relative; padding-block: clamp(110px, 15vw, 210px); background: radial-gradient(60% 80% at 50% 50%, #123A39, #0A1D1E); text-align: center; }
@@ -152,7 +173,8 @@
   .sharing > img { height: 110vw; object-position: 18% 50%; }
   .sharing::before { background: linear-gradient(transparent 50vw, #1C120A 108vw); }
   .sharing-in { grid-template-columns: 1fr; gap: 40px; min-height: 0; padding-block: 82vw 88px; }
-  .phones { justify-self: center; gap: 12px; font-size: min(2.55vw, 14px); }
+  .phones { justify-self: center; gap: 1.4em; font-size: min(2.4vw, 14px); }
+  .holder p { padding-right: .8em; font-size: max(1em, 12px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
