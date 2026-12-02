@@ -135,13 +135,13 @@
 .phone .foods li, .phone .search, .phone .match { background: var(--card); }
 .phone .foods li, .phone .swiped > div { grid-template-columns: 2.7em minmax(0, 1fr); }
 .phone .date { display: none; }
-.phone .match { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.him .foods .match { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
 
 .phone .match small { color: var(--text); font-size: 1em; font-weight: 700; }
 
 .her .phone { --screen: #F9FAFB; --card: #FFFFFF; --text: #16302F; --line: #DCE8E7; --secondary: #4B5B5B; --link: #0E7C7C; border: .5em solid #D9C3A5; border-radius: 2.8em; transform: rotate(-3deg); }
 .phone .foods .swiped { position: relative; display: block; overflow: hidden; padding: 0; border: 0; background: #CDEFEE; }
-.swiped > div { display: grid; align-items: center; gap: .5em; padding: .55em .8em; border: 1px solid; border-radius: .9em; transform: translateX(6.2em); }
+.swiped > div { display: grid; align-items: center; gap: .5em; padding: .55em .8em; border: 1px solid #E3ECEB; border-radius: .9em; transform: translateX(6.2em); }
 .take { position: absolute; inset: 0 auto 0 .8em; display: flex; align-items: center; gap: .3em; color: #0B6F6E; font-size: 1.05em; font-weight: 600; }
 .foods .take small { color: inherit; font-size: .76em; white-space: nowrap; }
 
