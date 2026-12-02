@@ -1,0 +1,33 @@
+:root {
+  --background: #F9FAFB;
+  --text: #16302F;
+  --secondary: #4B5B5B;
+  --primary: #2BCFCE;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0E1615;
+    --text: #E6EEED;
+    --secondary: #9AABA9;
+    --primary: #139E9E;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Roboto, sans-serif;
+  text-align: center;
+}
+
+.logo-bg { fill: var(--primary); }
+
+h1 { margin: 20px 0 4px; font-size: 32px; font-weight: 800; }
+
+p { margin: 0; font-size: 17px; color: var(--secondary); }
