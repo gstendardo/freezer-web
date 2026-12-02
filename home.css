@@ -11,16 +11,17 @@
 }
 
 .home h1, .home h2 { margin: 0 0 20px; font-weight: 800; line-height: 1.04; letter-spacing: -0.025em; }
+.sentence { display: block; }
 .home h1 { font-size: clamp(44px, 5.6vw, 92px); }
 .home h2 { font-size: clamp(36px, 4.6vw, 68px); }
-.home .lead { margin: 0 0 28px; font-size: clamp(19px, 1.5vw, 24px); color: var(--secondary); }
+.home .lead { margin: 0 0 28px; font-size: clamp(19px, 1.5vw, 24px); color: var(--secondary); text-wrap: balance; }
 .home .note { margin: 0; color: var(--secondary); }
 .store { display: inline-block; margin: 0 0 14px; padding: 14px 24px; border: 1.5px solid var(--primary); border-radius: 16px; background: rgb(18 58 57 / 75%); font-weight: 700; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* A list of foods, as in the app. Sizes in em: each place sets its own scale. */
-.foods { display: grid; gap: .5em; margin: 0; padding: 0; list-style: none; }
-.foods li { display: grid; grid-template-columns: 2.9em 1fr auto; align-items: center; gap: .5em; padding: .55em .8em; border: 1px solid var(--line); border-radius: .9em; background: rgb(255 255 255 / 9%); line-height: 1.35; }
+.foods { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5em; margin: 0; padding: 0; list-style: none; }
+.foods li { display: grid; grid-template-columns: 2.9em minmax(0, 1fr) auto; align-items: center; gap: .5em; padding: .55em .8em; border: 1px solid var(--line); border-radius: .9em; background: rgb(255 255 255 / 9%); line-height: 1.35; }
 .foods .place { color: var(--link); font-size: .95em; font-weight: 500; }
 .foods b { display: block; font-weight: 600; }
 .foods small { display: flex; align-items: center; gap: .4em; color: var(--secondary); font-size: .78em; }
@@ -30,9 +31,19 @@
 
 /* 1. Hero */
 .hero { position: relative; overflow: hidden; background: #071213; }
-.hero header { position: relative; z-index: 2; padding: 28px clamp(24px, 5vw, 96px) 0; }
+.hero header { position: relative; z-index: 3; padding: 28px clamp(24px, 5vw, 96px) 0; }
 .home .brand { gap: 20px; font-size: 32px; font-weight: 800; letter-spacing: -0.015em; }
 .home .logo { width: 96px; height: 96px; }
+.hero header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.languages { position: relative; font-size: 16px; }
+.languages summary { padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgb(8 20 21 / 70%); cursor: pointer; list-style: none; white-space: nowrap; }
+.languages summary::-webkit-details-marker { display: none; }
+.languages summary::after { content: " ▾"; }
+.languages summary:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.languages ul { position: absolute; top: calc(100% + 8px); right: 0; min-width: 160px; margin: 0; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); list-style: none; box-shadow: 0 16px 40px rgb(0 0 0 / 50%); }
+.languages a { display: block; padding: 10px 14px; border-radius: 9px; color: var(--text); text-decoration: none; }
+.languages a:hover { background: rgb(255 255 255 / 9%); }
+.languages a[aria-current] { color: var(--link); font-weight: 700; }
 .hero-text { position: relative; z-index: 2; padding-inline: clamp(24px, 5vw, 96px); }
 .card { padding: 1em .8em; border: 1px solid rgb(255 255 255 / 28%); border-radius: 1.6em; background: rgb(12 38 40 / 62%); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); box-shadow: 0 2em 5em -1em rgb(0 0 0 / 60%), inset 0 1px 0 rgb(255 255 255 / 25%); }
 
@@ -57,7 +68,7 @@
   .card { position: absolute; top: 14.4%; left: 69%; width: 25%; min-height: 49.5%; font-size: 1.17cqw; }
   .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(7 18 19 / 92%) 12%, rgb(7 18 19 / 60%) 32%, transparent 58%), linear-gradient(0deg, var(--background), transparent 16%); pointer-events: none; }
   .hero-text { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; width: 56%; padding-bottom: 17vh; }
-  .hero h1 { max-width: 9.5em; }
+  .hero h1 { max-width: 10.5em; }
   .hero .lead { max-width: 15em; color: var(--text); }
 }
 
@@ -71,7 +82,7 @@
   .stage { order: 3; position: relative; margin-top: 36px; padding-bottom: 62vw; }
   .stage img { position: absolute; bottom: 0; left: -52.8vw; width: 220vw; height: auto; max-width: none; -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 35%, #000 88%, transparent); }
   .frost { -webkit-mask-image: linear-gradient(transparent, #000 40%, #000 70%, transparent), radial-gradient(50% 50%, transparent var(--melt), #000 calc(var(--melt) + 50%)); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent, #000 40%, #000 70%, transparent), radial-gradient(50% 50%, transparent var(--melt), #000 calc(var(--melt) + 50%)); mask-composite: intersect; }
-  .card { position: relative; width: min(100% - 48px, 400px); margin-inline: auto; }
+  .card { position: relative; width: min(100% - 48px, 400px); margin-inline: auto; font-size: min(16px, 3.9vw); }
 }
 
 /* 2. Recipes */
@@ -109,7 +120,7 @@
 .sharing > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 30%; }
 .sharing::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(0deg, rgb(20 12 6 / 92%), rgb(20 12 6 / 55%) 34%, transparent 62%); }
 .sharing-in { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 48px; min-height: max(100svh, 680px); padding: 72px clamp(24px, 5vw, 96px); }
-.sharing h2 { max-width: 10em; }
+.sharing h2 { max-width: 12em; }
 .sharing .lead { margin: 0; color: #F1E6DA; }
 .phones { display: flex; align-self: center; gap: 20px; font-size: clamp(12px, 1vw, 16px); }
 .phone { --line: #DCE8E7; --secondary: #4B5B5B; --link: #0E7C7C; width: 17.5em; padding: 2.4em .8em 3em; border: .5em solid #16201F; border-radius: 2.6em; background: #F9FAFB; color: #16302F; box-shadow: 0 2em 4em -1em rgb(0 0 0 / 65%); }
