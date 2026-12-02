@@ -8,34 +8,17 @@
   <title>Froze Bro: know what’s in every drawer</title>
   <meta name="description" content="One freezer list for everyone at home, and AI recipe ideas for what’s already in it.">
   <link rel="canonical" href="https://gstendardo.github.io/freezer-web/">
-  <link rel="alternate" hreflang="en" href="https://gstendardo.github.io/freezer-web/">
-  <link rel="alternate" hreflang="de" href="https://gstendardo.github.io/freezer-web/de/">
-  <link rel="alternate" hreflang="fr" href="https://gstendardo.github.io/freezer-web/fr/">
-  <link rel="alternate" hreflang="it" href="https://gstendardo.github.io/freezer-web/it/">
-  <link rel="alternate" hreflang="es" href="https://gstendardo.github.io/freezer-web/es/">
-  <link rel="alternate" hreflang="x-default" href="https://gstendardo.github.io/freezer-web/">
-  <script>
-    (() => {
-      if (location.protocol === 'file:') return;
-      const languages = ['en', 'de', 'fr', 'it', 'es'];
-      let chosen = null;
-      try { chosen = localStorage.getItem('language'); } catch {}
-      const wanted = [chosen, ...navigator.languages].map(l => (l || '').slice(0, 2).toLowerCase());
-      const language = wanted.find(l => languages.includes(l));
-      if (language && language !== 'en') location.replace(language + '/' + location.search + location.hash);
-    })();
-  </script>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="images/hero.jpg" as="image">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="home.css">
+  <link rel="icon" href="favicon.svg?v=f77de9c6" type="image/svg+xml">
+  <link rel="preload" href="images/hero.jpg?v=b959ae4e" as="image">
+  <link rel="stylesheet" href="style.css?v=4f517333">
+  <link rel="stylesheet" href="home.css?v=6778f971">
 </head>
 <body class="home">
   <main>
     <section class="hero">
       <!-- The card is placed on the picture itself, so it always covers the glass panel drawn in it. -->
       <div class="stage">
-        <img src="images/hero.jpg" width="1376" height="768" alt="">
+        <img src="images/hero.jpg?v=b959ae4e" width="1376" height="768" alt="">
         <div class="frost"></div>
         <div class="card" role="img" aria-label="Example of a Froze Bro list: foods with their drawer, quantity and date">
           <div class="search">Search</div>
@@ -63,13 +46,20 @@
         <details class="languages">
           <summary aria-label="Language: English">English</summary>
           <ul>
-            <li><a href="./" lang="en" hreflang="en" aria-current="page">English</a></li>
-            <li><a href="de/" lang="de" hreflang="de">Deutsch</a></li>
-            <li><a href="fr/" lang="fr" hreflang="fr">Français</a></li>
-            <li><a href="it/" lang="it" hreflang="it">Italiano</a></li>
-            <li><a href="es/" lang="es" hreflang="es">Español</a></li>
+            <li><button type="button" lang="en" aria-current="page">English</button></li>
+            <li><button type="button" lang="de">Deutsch</button></li>
+            <li><button type="button" lang="fr">Français</button></li>
+            <li><button type="button" lang="it">Italiano</button></li>
+            <li><button type="button" lang="es">Español</button></li>
           </ul>
         </details>
+        <script>
+          document.querySelector('.languages ul').addEventListener('click', event => {
+            const choice = event.target.closest('a, button');
+            if (!choice) return;
+            choice.closest('details').open = false;
+          });
+        </script>
       </header>
       <div class="hero-text">
         <h1>Know what’s in every drawer.</h1>
@@ -86,10 +76,12 @@
         <p class="lead">Tap <span aria-hidden="true">✨</span><span class="sr">Recipes</span> and AI turns what you have into recipe ideas.</p>
         <div class="magic" role="img" aria-label="Example: chicken breast, peas and spinach become a recipe for creamy chicken">
           <svg class="threads" viewBox="0 0 1040 340" preserveAspectRatio="none" aria-hidden="true">
-            <path pathLength="1" d="M260 50C370 50 350 170 450 170"/>
-            <path pathLength="1" d="M260 170H450"/>
-            <path pathLength="1" d="M260 290C370 290 350 170 450 170"/>
-            <path pathLength="1" class="out" d="M450 170H600"/>
+            <path d="M260 50C370 50 350 170 450 170"/>
+            <path d="M260 170H450"/>
+            <path d="M260 290C370 290 350 170 450 170"/>
+          </svg>
+          <svg class="threads out" viewBox="0 0 1040 340" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M450 170H600"/>
           </svg>
           <ul class="foods">
           <li><span class="place">Ki·1</span><span><b>Chicken breast</b><small>4× <i style="background:#FF6B6B"></i></small></span></li>
@@ -108,7 +100,7 @@
     </section>
 
     <section class="sharing">
-      <img src="images/kitchen.jpg" width="1376" height="768" loading="lazy" alt="A family cooking together in the kitchen">
+      <img src="images/kitchen.jpg?v=d39135a9" width="1376" height="768" loading="lazy" alt="A family cooking together in the kitchen">
       <div class="sharing-in">
         <div class="sharing-text">
           <h2><span class="sentence">One freezer.</span> <span class="sentence">Everyone’s on the same list.</span></h2>
@@ -161,11 +153,6 @@
     </div>
   </footer>
   <script>
-    // The chosen language is remembered in the browser, so the first page opens in it.
-    document.querySelectorAll('.languages a').forEach(a => a.addEventListener('click', () => {
-      try { localStorage.setItem('language', a.lang); } catch {}
-    }));
-
     // The recipe comes together when it scrolls into view. Without JavaScript it is simply there.
     const magic = document.querySelector('.magic');
     if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

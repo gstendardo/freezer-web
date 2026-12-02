@@ -39,11 +39,11 @@
 .languages summary { padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgb(8 20 21 / 70%); cursor: pointer; list-style: none; white-space: nowrap; }
 .languages summary::-webkit-details-marker { display: none; }
 .languages summary::after { content: " ▾"; }
-.languages summary:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.languages :is(summary, button):focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
 .languages ul { position: absolute; top: calc(100% + 8px); right: 0; min-width: 160px; margin: 0; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); list-style: none; box-shadow: 0 16px 40px rgb(0 0 0 / 50%); }
-.languages a { display: block; padding: 10px 14px; border-radius: 9px; color: var(--text); text-decoration: none; }
-.languages a:hover { background: rgb(255 255 255 / 9%); }
-.languages a[aria-current] { color: var(--link); font-weight: 700; }
+.languages a, .languages button { display: block; width: 100%; padding: 10px 14px; border: 0; border-radius: 9px; background: none; color: var(--text); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.languages :is(a, button):hover { background: rgb(255 255 255 / 9%); }
+.languages [aria-current] { color: var(--link); font-weight: 700; }
 .hero-text { position: relative; z-index: 2; padding-inline: clamp(24px, 5vw, 96px); }
 .card { padding: 1em .8em; border: 1px solid rgb(255 255 255 / 28%); border-radius: 1.6em; background: rgb(12 38 40 / 62%); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); box-shadow: 0 2em 5em -1em rgb(0 0 0 / 60%), inset 0 1px 0 rgb(255 255 255 / 25%); }
 
@@ -92,7 +92,7 @@
 .magic .foods { position: absolute; inset: 0 auto 0 0; width: 25%; align-content: space-between; gap: 0; }
 .magic .foods li { height: 100px; padding-inline: 18px; }
 .threads { position: absolute; inset: 0; width: 100%; height: 100%; }
-.threads path { fill: none; stroke: var(--primary); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-dasharray: 1; }
+.threads path { fill: none; stroke: var(--primary); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .orb { position: absolute; top: 50%; left: 43.27%; display: grid; place-items: center; width: 104px; height: 104px; margin: -52px; border-radius: 50%; background: #123A39; border: 1.5px solid var(--primary); box-shadow: 0 0 70px rgb(43 207 206 / 65%); font-size: 44px; }
 .recipe { position: absolute; top: 50%; left: 57.7%; right: 0; transform: translateY(-50%); padding: 28px; border-radius: 26px; background: #FFFFFF; color: #16302F; box-shadow: 0 30px 80px -20px rgb(43 207 206 / 55%); }
 .recipe small { color: #4B5B5B; font-size: 15px; }
@@ -101,19 +101,22 @@
 .recipe p span { font-weight: 600; }
 .recipe .missing { margin: 0; color: #4B5B5B; }
 
-.waiting .foods li, .waiting .orb, .waiting .recipe { opacity: 0; }
-.waiting path { stroke-dashoffset: 1; }
-@keyframes slide { from { opacity: 0; transform: translateX(-60px); } }
-@keyframes draw { from { stroke-dashoffset: 1; } }
-@keyframes wake { from { opacity: 0; transform: scale(.4); } 60% { transform: scale(1.15); } }
-@keyframes serve { from { opacity: 0; transform: translate(-70px, -50%) scale(.85); } }
-.play .foods li { animation: slide .6s cubic-bezier(.2, .8, .2, 1) backwards; }
-.play .foods li:nth-child(2) { animation-delay: .15s; }
-.play .foods li:nth-child(3) { animation-delay: .3s; }
-.play path { animation: draw .7s ease-in-out .7s backwards; }
-.play .orb { animation: wake .7s ease-out 1.2s backwards; }
-.play path.out { animation-delay: 1.7s; animation-duration: .4s; }
-.play .recipe { animation: serve .7s cubic-bezier(.2, .8, .2, 1) 2s backwards; }
+/* Foods and ✨ first, then the lines reach ✨, it lights up, and the recipe comes out (about 2 seconds).
+   The lines are uncovered from left to right, like a curtain: hidden until their turn in every browser. */
+.waiting .foods li, .waiting .orb, .waiting .recipe, .waiting .threads { visibility: hidden; }
+@keyframes slide { from { opacity: 0; transform: translateX(-40px); } }
+@keyframes wake { from { opacity: 0; transform: scale(.6); } }
+@keyframes reach { from { clip-path: inset(0 75% 0 0); } to { clip-path: inset(0 56.7% 0 0); } }
+@keyframes leave { from { clip-path: inset(0 56.7% 0 0); } to { clip-path: inset(0 42.3% 0 0); } }
+@keyframes pulse { 45% { transform: scale(1.14); box-shadow: 0 0 130px 12px rgb(43 207 206 / 90%); } }
+@keyframes serve { from { opacity: 0; transform: translate(-40px, -50%) scale(.94); } }
+.play .foods li { animation: slide .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+.play .foods li:nth-child(2) { animation-delay: .1s; }
+.play .foods li:nth-child(3) { animation-delay: .2s; }
+.play .orb { animation: wake .45s ease-out .15s backwards, pulse .6s ease-in-out 1.25s; }
+.play .threads { animation: reach .55s ease-in-out .75s backwards; }
+.play .threads.out { animation: leave .25s ease-out 1.55s backwards; }
+.play .recipe { animation: serve .5s cubic-bezier(.2, .8, .2, 1) 1.7s backwards; }
 
 /* 3. Sharing */
 .sharing { position: relative; overflow: hidden; background: #1C120A; }
