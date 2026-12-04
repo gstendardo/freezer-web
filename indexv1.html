@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#081415">
+  <title>Froze Bro: know what’s in every drawer</title>
+  <meta name="description" content="One freezer list for everyone at home, and AI recipe ideas for what’s already in it.">
+  <link rel="canonical" href="https://gstendardo.github.io/freezer-web/">
+  <link rel="icon" href="favicon.svg?v=f77de9c6" type="image/svg+xml">
+  <link rel="preload" href="images/hero.jpg?v=b959ae4e" as="image">
+  <style>
+/* Colours: the tokens of the app (branding), light and dark. */
+:root {
+  --background: #F9FAFB;
+  --surface: #FFFFFF;
+  --text: #16302F;
+  --secondary: #4B5B5B;
+  --line: #DCE8E7;
+  --primary: #2BCFCE;
+  --link: #0E7C7C;
+  --tint: #E3F7F7;
+  --warning: #FFF1D6;
+  --warning-text: #5C3D00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0E1615;
+    --surface: #18221F;
+    --text: #E6EEED;
+    --secondary: #9AABA9;
+    --line: #2B3936;
+    --primary: #139E9E;
+    --link: #17B5B5;
+    --tint: #123A39;
+    --warning: #3A2F14;
+    --warning-text: #F2D28A;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--text);
+  font: 17px/1.55 system-ui, -apple-system, Roboto, sans-serif;
+}
+
+main { flex: 1; }
+.wrap { width: 100%; max-width: 1040px; margin-inline: auto; padding-inline: 24px; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+p { margin: 0 0 16px; }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+.note { font-size: 15px; color: var(--secondary); }
+
+/* Header and footer */
+.site-header { padding-block: 20px; }
+.brand { display: inline-flex; align-items: center; gap: 14px; color: var(--text); font-size: 24px; font-weight: 700; text-decoration: none; }
+.logo { display: block; width: 64px; height: 64px; }
+.logo-bg { fill: var(--primary); }
+.site-footer { border-top: 1px solid var(--line); padding-block: 28px; font-size: 15px; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+
+/* Legal texts */
+.text { max-width: 748px; padding-block: 24px 64px; }
+.text h1 { margin: 0 0 12px; font-size: 36px; font-weight: 800; letter-spacing: -0.015em; }
+.text h2 { margin: 36px 0 10px; font-size: 22px; }
+.text h3 { margin: 22px 0 4px; font-size: 17px; }
+.text ul { margin: 0 0 16px; padding-left: 22px; }
+.text li { margin-bottom: 8px; }
+.text address { font-style: normal; }
+.draft { padding: 12px 16px; border-radius: 12px; background: var(--warning); color: var(--warning-text); }
+
+/* Landing page. Always dark, in both themes: the pictures set the light. */
+.home {
+  --background: #081415;
+  --surface: #10201F;
+  --text: #F2F9F8;
+  --secondary: #B4C6C4;
+  --line: rgb(255 255 255 / 14%);
+  --primary: #2BCFCE;
+  --link: #4AE8E8;
+  color-scheme: dark;
+}
+
+.home h1, .home h2 { margin: 0 0 20px; font-weight: 800; line-height: 1.04; letter-spacing: -0.025em; }
+.sentence { display: block; }
+.home h1 { font-size: clamp(44px, 5.6vw, 92px); }
+.home h2 { font-size: clamp(36px, 4.6vw, 68px); }
+.home .lead { margin: 0 0 28px; font-size: clamp(19px, 1.5vw, 24px); color: var(--secondary); text-wrap: balance; }
+.home .note { margin: 0; color: var(--secondary); }
+.store { display: inline-block; margin: 0 0 14px; padding: 14px 24px; border: 1.5px solid var(--primary); border-radius: 16px; background: rgb(18 58 57 / 75%); font-weight: 700; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* A list of foods, as in the app. Sizes in em: each place sets its own scale. */
+.foods { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5em; margin: 0; padding: 0; list-style: none; }
+.foods li { display: grid; grid-template-columns: 2.9em minmax(0, 1fr) auto; align-items: center; gap: .5em; padding: .55em .8em; border: 1px solid var(--line); border-radius: .9em; background: rgb(255 255 255 / 9%); line-height: 1.35; }
+.foods .place { color: var(--link); font-size: .95em; font-weight: 500; }
+.foods b { display: block; font-weight: 600; }
+.foods small { display: flex; align-items: center; gap: .4em; color: var(--secondary); font-size: .78em; }
+.foods i { width: .8em; height: .8em; border-radius: 50%; }
+.foods .date { color: var(--secondary); font-size: .78em; white-space: nowrap; }
+.search { margin-bottom: .7em; padding: .5em 1em; border: 1px solid var(--line); border-radius: .8em; background: rgb(255 255 255 / 9%); color: var(--secondary); font-size: .95em; }
+
+/* 1. Hero */
+.hero { position: relative; overflow: hidden; background: #071213; }
+.hero header { position: relative; z-index: 3; padding: 28px clamp(24px, 5vw, 96px) 0; }
+.home .brand { gap: 20px; font-size: 32px; font-weight: 800; letter-spacing: -0.015em; }
+.home .logo { width: 96px; height: 96px; }
+.hero header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.languages { position: relative; font-size: 16px; }
+.languages summary { padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgb(8 20 21 / 70%); cursor: pointer; list-style: none; white-space: nowrap; }
+.languages summary::-webkit-details-marker { display: none; }
+.languages summary::after { content: " ▾"; }
+.languages :is(summary, button):focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.languages ul { position: absolute; top: calc(100% + 8px); right: 0; min-width: 160px; margin: 0; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); list-style: none; box-shadow: 0 16px 40px rgb(0 0 0 / 50%); }
+.languages a, .languages button { display: block; width: 100%; padding: 10px 14px; border: 0; border-radius: 9px; background: none; color: var(--text); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.languages :is(a, button):hover { background: rgb(255 255 255 / 9%); }
+.languages [aria-current] { color: var(--link); font-weight: 700; }
+.hero-text { position: relative; z-index: 2; padding-inline: clamp(24px, 5vw, 96px); }
+.card { padding: 1em .8em; border: 1px solid rgb(255 255 255 / 28%); border-radius: 1.6em; background: rgb(12 38 40 / 62%); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); box-shadow: 0 2em 5em -1em rgb(0 0 0 / 60%), inset 0 1px 0 rgb(255 255 255 / 25%); }
+
+/* Frost over the picture: it melts from the centre and stays a little in the corners. */
+@property --melt { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
+@keyframes melt { from { --melt: -55%; } to { --melt: 100%; } }
+.frost, .frost-edge { position: absolute; inset: 0; pointer-events: none; background: url(images/frost.svg) center / cover, rgb(170 222 226 / 16%); }
+.frost {
+  --melt: 100%;
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  -webkit-mask-image: radial-gradient(50% 50%, transparent var(--melt), #000 calc(var(--melt) + 50%));
+  mask-image: radial-gradient(50% 50%, transparent var(--melt), #000 calc(var(--melt) + 50%));
+  animation: melt 2.8s cubic-bezier(.3, .1, .3, 1) .25s backwards;
+}
+
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .hero { --h: max(100svh, 660px); height: var(--h); display: flex; flex-direction: column; }
+  /* The picture fills the hero from the top right corner, where the card is. */
+  .stage { position: absolute; top: 0; right: 0; width: max(100%, calc(var(--h) * 1376 / 768)); aspect-ratio: 1376 / 768; container-type: inline-size; }
+  .stage img { display: block; width: 100%; height: 100%; }
+  .card { position: absolute; top: 14.4%; left: 69%; width: 25%; min-height: 49.5%; font-size: 1.17cqw; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(7 18 19 / 92%) 12%, rgb(7 18 19 / 60%) 32%, transparent 58%), linear-gradient(0deg, var(--background), transparent 16%); pointer-events: none; }
+  .hero-text { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; width: 56%; padding-bottom: 17vh; }
+  .hero h1 { max-width: 10.5em; }
+  .hero .lead { max-width: 15em; color: var(--text); }
+}
+
+/* Phones and upright tablets: text, card, then the food. The picture is cut before its glass panel. */
+@media (max-width: 899px), (max-aspect-ratio: 5/4) {
+  .hero { display: flex; flex-direction: column; }
+  .hero header { padding-top: 20px; }
+  .home .logo { width: 64px; height: 64px; }
+  .home .brand { gap: 14px; font-size: 26px; }
+  .hero-text { padding-top: 44px; }
+  .stage { order: 3; position: relative; margin-top: 36px; padding-bottom: 62vw; }
+  .stage img { position: absolute; bottom: 0; left: -52.8vw; width: 220vw; height: auto; max-width: none; -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 35%, #000 88%, transparent); }
+  .frost { -webkit-mask-image: linear-gradient(transparent, #000 40%, #000 70%, transparent), radial-gradient(50% 50%, transparent var(--melt), #000 calc(var(--melt) + 50%)); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent, #000 40%, #000 70%, transparent), radial-gradient(50% 50%, transparent var(--melt), #000 calc(var(--melt) + 50%)); mask-composite: intersect; }
+  .card { position: relative; width: min(100% - 48px, 400px); margin-inline: auto; font-size: min(16px, 3.9vw); }
+}
+
+/* 2. Recipes */
+.recipes { padding-block: clamp(88px, 13vw, 180px); background: radial-gradient(60% 55% at 50% 66%, rgb(19 158 158 / 38%), transparent), var(--background); text-align: center; }
+.recipes h2 { max-width: 13em; margin-inline: auto; }
+.magic { position: relative; height: 340px; margin-top: 64px; text-align: left; }
+.magic .foods { position: absolute; inset: 0 auto 0 0; width: 25%; align-content: space-between; gap: 0; }
+.magic .foods li { height: 100px; padding-inline: 18px; }
+.threads { position: absolute; inset: 0; width: 100%; height: 100%; }
+.threads path { fill: none; stroke: var(--primary); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.orb { position: absolute; top: 50%; left: 43.27%; display: grid; place-items: center; width: 104px; height: 104px; margin: -52px; border-radius: 50%; background: #123A39; border: 1.5px solid var(--primary); box-shadow: 0 0 70px rgb(43 207 206 / 65%); font-size: 44px; }
+.recipe { position: absolute; top: 50%; left: 57.7%; right: 0; transform: translateY(-50%); padding: 28px; border-radius: 26px; background: #FFFFFF; color: #16302F; box-shadow: 0 30px 80px -20px rgb(43 207 206 / 55%); }
+.recipe small { color: #4B5B5B; font-size: 15px; }
+.recipe b { display: block; margin: 4px 0 16px; font-size: 27px; line-height: 1.15; letter-spacing: -0.015em; }
+.recipe p { margin: 0 0 6px; color: #0E7C7C; font-size: 16px; }
+.recipe p span { font-weight: 600; }
+.recipe .missing { margin: 0; color: #4B5B5B; }
+
+/* Foods and ✨ first, then the lines reach ✨, it lights up and the recipe comes out with the light (about 2 seconds).
+   The lines are uncovered from left to right, like a curtain: hidden until their turn in every browser. */
+.waiting .foods li, .waiting .orb, .waiting .recipe, .waiting .threads { visibility: hidden; }
+@keyframes slide { from { opacity: 0; transform: translateX(-40px); } }
+@keyframes wake { from { opacity: 0; transform: scale(.6); } }
+@keyframes reach { from { clip-path: inset(0 75% 0 0); } to { clip-path: inset(0 56.7% 0 0); } }
+@keyframes leave { from { clip-path: inset(0 56.7% 0 0); } to { clip-path: inset(0 42.3% 0 0); } }
+@keyframes pulse { 45% { transform: scale(1.14); box-shadow: 0 0 130px 12px rgb(43 207 206 / 90%); } }
+@keyframes serve { from { opacity: 0; transform: translate(-40px, -50%) scale(.94); } }
+.play .foods li { animation: slide .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+.play .foods li:nth-child(2) { animation-delay: .1s; }
+.play .foods li:nth-child(3) { animation-delay: .2s; }
+.play .orb { animation: wake .45s ease-out .15s backwards, pulse .6s ease-in-out 1.25s; }
+.play .threads { animation: reach .55s ease-in-out .75s backwards; }
+.play .threads.out { animation: leave .25s ease-out 1.25s backwards; }
+.play .recipe { animation: serve .5s cubic-bezier(.2, .8, .2, 1) 1.3s backwards; }
+
+/* 3. Sharing */
+.sharing { position: relative; overflow: hidden; background: #1C120A; }
+.sharing > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 30%; }
+.sharing::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(0deg, rgb(20 12 6 / 92%), rgb(20 12 6 / 55%) 34%, transparent 62%); }
+.sharing-in { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 48px; min-height: max(100svh, 680px); padding: 72px clamp(24px, 5vw, 96px); }
+.sharing h2 { max-width: 12em; }
+.sharing .lead { margin: 0; color: #F1E6DA; }
+/* Two people, two phones, one list: she takes out a pack of peas, he sees that one is left. */
+.phones { display: flex; align-self: center; align-items: flex-start; gap: 2.2em; font-size: clamp(12px, 1vw, 16px); }
+.holder { display: flex; flex-direction: column; align-items: center; gap: 1.1em; }
+.holder p { display: flex; align-items: center; gap: .6em; margin: 0; padding: .35em 1.1em .35em .35em; border-radius: 3em; background: rgb(20 12 6 / 78%); color: #FFFFFF; font-size: max(1.05em, 13px); font-weight: 600; white-space: nowrap; }
+.holder img { width: 2.8em; height: 2.8em; border: 2px solid #FFFFFF; border-radius: 50%; }
+.phone { position: relative; width: 17.5em; overflow: hidden; padding: 2.9em .8em 1.4em; background: var(--screen); color: var(--text); box-shadow: 0 2em 4em -1em rgb(0 0 0 / 65%); }
+.phone .status { position: absolute; inset: 0 0 auto; padding: .35em 1.6em; background: var(--primary); color: #FFFFFF; font-size: .85em; font-weight: 600; }
+.phone .foods li, .phone .search, .phone .match { background: var(--card); }
+.phone .foods li, .phone .swiped > div { grid-template-columns: 2.7em minmax(0, 1fr); }
+.phone .date { display: none; }
+.him .foods .match { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+
+.phone .match small { color: var(--text); font-size: 1em; font-weight: 700; }
+
+.her .phone { --screen: #F9FAFB; --card: #FFFFFF; --text: #16302F; --line: #DCE8E7; --secondary: #4B5B5B; --link: #0E7C7C; border: .5em solid #D9C3A5; border-radius: 2.8em; transform: rotate(-3deg); }
+.phone .foods .swiped { position: relative; display: block; overflow: hidden; padding: 0; border: 0; background: #CDEFEE; }
+.swiped > div { display: grid; align-items: center; gap: .5em; padding: .55em .8em; border: 1px solid #E3ECEB; border-radius: .9em; transform: translateX(6.2em); }
+.take { position: absolute; inset: 0 auto 0 .8em; display: flex; align-items: center; gap: .3em; color: #0B6F6E; font-size: 1.05em; font-weight: 600; }
+.foods .take small { color: inherit; font-size: .76em; white-space: nowrap; }
+
+.him { margin-top: 3.2em; }
+.him .phone { --screen: #0E1615; --card: #18221F; --text: #E6EEED; --line: #2B3936; --secondary: #9AABA9; --link: #17B5B5; --primary: #139E9E; display: flex; flex-direction: column; height: 30em; padding-bottom: 0; border: .45em solid #050808; border-radius: 1.7em; outline: 1px solid rgb(255 255 255 / 22%); transform: rotate(3deg); }
+.search.typed { border-color: var(--primary); color: var(--text); }
+.search.typed::after { content: ""; display: inline-block; width: 1.5px; height: 1em; margin-left: 2px; background: var(--primary); vertical-align: -.15em; }
+.keyboard { display: grid; gap: .45em; margin: auto -.8em 0; padding: .7em .4em 2.2em; background: #1B2422; }
+.keyboard div { display: flex; justify-content: center; gap: .28em; }
+.keyboard i { width: 1.36em; padding: .42em 0; border-radius: .3em; background: #2E3D3A; font-style: normal; line-height: 1.2; text-align: center; }
+
+/* 4. Closing */
+.closing { position: relative; padding-block: clamp(110px, 15vw, 210px); background: radial-gradient(60% 80% at 50% 50%, #123A39, #0A1D1E); text-align: center; }
+.closing .wrap { position: relative; }
+.closing h2 { margin-bottom: 36px; font-size: clamp(44px, 7vw, 104px); }
+.frost-edge { opacity: .5; -webkit-mask-image: radial-gradient(50% 50%, transparent 80%, #000 141%); mask-image: radial-gradient(50% 50%, transparent 80%, #000 141%); }
+
+@media (max-width: 860px) {
+  .magic { display: grid; justify-items: center; gap: 28px; height: auto; margin-top: 44px; }
+  .magic .foods, .orb, .recipe { position: static; }
+  .magic .foods { width: min(100%, 340px); gap: 10px; }
+  .magic .foods li { height: auto; padding-block: 12px; }
+  .threads { display: none; }
+  .orb { margin: 0; width: 88px; height: 88px; font-size: 38px; }
+  .recipe { width: 100%; max-width: 440px; transform: none; }
+  .recipe b { font-size: 24px; }
+  @keyframes serve { from { opacity: 0; transform: translateY(-40px) scale(.9); } }
+
+  .sharing > img { height: 110vw; object-position: 18% 50%; }
+  .sharing::before { background: linear-gradient(transparent 50vw, #1C120A 108vw); }
+  .sharing-in { grid-template-columns: 1fr; gap: 40px; min-height: 0; padding-block: 82vw 88px; }
+  .phones { justify-self: center; gap: 1.4em; font-size: min(2.4vw, 14px); }
+  .holder p { padding-right: .8em; font-size: max(1em, 12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frost { animation: none; }
+}
+  </style>
+</head>
+<body class="home">
+  <main>
+    <section class="hero">
+      <!-- The card is placed on the picture itself, so it always covers the glass panel drawn in it. -->
+      <div class="stage">
+        <img src="images/hero.jpg?v=b959ae4e" width="1376" height="768" alt="">
+        <div class="frost"></div>
+        <div class="card" role="img" aria-label="Example of a Froze Bro list: foods with their drawer, quantity and date">
+          <div class="search">Search</div>
+          <ul class="foods">
+            <li><span class="place">Ce·3</span><span><b>Peas</b><small>2× <i style="background:#22A828"></i></small></span><span class="date">30 Sep 2025</span></li>
+            <li><span class="place">Ki·1</span><span><b>Chicken breast</b><small>4× <i style="background:#FF6B6B"></i></small></span><span class="date">12 Jan 2026</span></li>
+            <li><span class="place">Ce·2</span><span><b>Lasagne</b><small>1× <i style="background:#FCC419"></i><i style="background:#FF6B6B"></i></small></span><span class="date">5 Mar 2026</span></li>
+            <li><span class="place">Ki·3</span><span><b>Salmon</b><small>2× <i style="background:#1672DB"></i></small></span><span class="date">21 May 2026</span></li>
+            <li><span class="place">Ce·5</span><span><b>Raspberries</b><small>3× <i style="background:#E64980"></i></small></span><span class="date">18 Jul 2026</span></li>
+          </ul>
+        </div>
+      </div>
+      <header>
+        <a class="brand" href="./">
+        <svg class="logo" viewBox="0 0 100 100" width="96" height="96" aria-hidden="true">
+      <rect class="logo-bg" width="100" height="100" rx="24"/>
+      <g stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <rect x="26" y="16" width="48" height="68" rx="9"/>
+        <path d="M26 41H74M26 62H74M43 52H57M43 73H57"/>
+      </g>
+      <path d="M50.00 28.50L50.00 18.98M50.00 24.08L47.62 21.70M50.00 24.08L52.38 21.70M50.00 21.36L48.47 19.83M50.00 21.36L51.53 19.83M50.00 28.50L58.24 23.74M53.83 26.29L54.70 23.04M53.83 26.29L57.08 27.16M56.18 24.93L56.74 22.84M56.18 24.93L58.27 25.49M50.00 28.50L58.24 33.26M53.83 30.71L57.08 29.84M53.83 30.71L54.70 33.96M56.18 32.07L58.27 31.51M56.18 32.07L56.74 34.16M50.00 28.50L50.00 38.02M50.00 32.92L52.38 35.30M50.00 32.92L47.62 35.30M50.00 35.64L51.53 37.17M50.00 35.64L48.47 37.17M50.00 28.50L41.76 33.26M46.17 30.71L45.30 33.96M46.17 30.71L42.92 29.84M43.82 32.07L43.26 34.16M43.82 32.07L41.73 31.51M50.00 28.50L41.76 23.74M46.17 26.29L42.92 27.16M46.17 26.29L45.30 23.04M43.82 24.93L41.73 25.49M43.82 24.93L43.26 22.84" stroke="#fff" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+    </svg>
+          <span>Froze Bro</span>
+        </a>
+        <details class="languages">
+          <summary aria-label="Language: English">English</summary>
+          <ul>
+            <li><button type="button" lang="en" aria-current="page">English</button></li>
+            <li><button type="button" lang="de">Deutsch</button></li>
+            <li><button type="button" lang="fr">Français</button></li>
+            <li><button type="button" lang="it">Italiano</button></li>
+            <li><button type="button" lang="es">Español</button></li>
+          </ul>
+        </details>
+        <script>
+          document.querySelector('.languages ul').addEventListener('click', event => {
+            const choice = event.target.closest('a, button');
+            if (!choice) return;
+            choice.closest('details').open = false;
+          });
+        </script>
+      </header>
+      <div class="hero-text">
+        <h1>Know what’s in every drawer.</h1>
+        <p class="lead">Every freezer, every drawer, and when it went in.</p>
+        <!-- Placeholder: becomes the link to Google Play (devops/release.md). -->
+        <p class="store">Coming soon to Google Play</p>
+        <p class="note">No sign-up. Start right away.</p>
+      </div>
+    </section>
+
+    <section class="recipes">
+      <div class="wrap">
+        <h2>Your freezer already knows what’s for dinner.</h2>
+        <p class="lead">Tap <span aria-hidden="true">✨</span><span class="sr">Recipes</span> and AI turns what you have into recipe ideas.</p>
+        <div class="magic" role="img" aria-label="Example: chicken breast, peas and spinach become a recipe for creamy chicken">
+          <svg class="threads" viewBox="0 0 1040 340" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M260 50C370 50 350 170 450 170"/>
+            <path d="M260 170H450"/>
+            <path d="M260 290C370 290 350 170 450 170"/>
+          </svg>
+          <svg class="threads out" viewBox="0 0 1040 340" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M450 170H600"/>
+          </svg>
+          <ul class="foods">
+          <li><span class="place">Ki·1</span><span><b>Chicken breast</b><small>4× <i style="background:#FF6B6B"></i></small></span></li>
+          <li><span class="place">Ce·3</span><span><b>Peas</b><small>2× <i style="background:#22A828"></i></small></span></li>
+          <li><span class="place">Ki·2</span><span><b>Spinach</b><small>1× <i style="background:#22A828"></i></small></span></li>
+          </ul>
+          <div class="orb">✨</div>
+          <div class="recipe">
+            <small>35 min</small>
+            <b>Creamy chicken with peas and spinach</b>
+            <p><span>From your freezer:</span> Chicken breast, Peas, Spinach</p>
+            <p class="missing"><span>Missing:</span> Cream, Garlic</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sharing">
+      <img src="images/kitchen.jpg?v=d39135a9" width="1376" height="768" loading="lazy" alt="A family cooking together in the kitchen">
+      <div class="sharing-in">
+        <div class="sharing-text">
+          <h2><span class="sentence">One freezer.</span> <span class="sentence">Everyone’s on the same list.</span></h2>
+          <p class="lead">No more “do we still have peas?” from the supermarket.</p>
+        </div>
+        <div class="phones" role="img" aria-label="Two phones with the same list: at home she takes out one pack of peas, at the supermarket he sees that one is left">
+          <div class="holder her">
+            <p><img src="images/her.jpg?v=655859b0" width="144" height="144" alt="">At home</p>
+            <div class="phone">
+              <div class="status">18:02</div>
+              <div class="search">Search</div>
+              <ul class="foods">
+                <li class="swiped"><span class="take">−1 <small>· 1 left</small></span><div class="match"><span class="place">Ce·3</span><span><b>Peas</b><small>2× <i style="background:#22A828"></i></small></span><span class="date">30 Sep 2025</span></div></li>
+                <li><span class="place">Ki·1</span><span><b>Chicken breast</b><small>4× <i style="background:#FF6B6B"></i></small></span><span class="date">12 Jan 2026</span></li>
+                <li><span class="place">Ce·2</span><span><b>Lasagne</b><small>1× <i style="background:#FCC419"></i><i style="background:#FF6B6B"></i></small></span><span class="date">5 Mar 2026</span></li>
+                <li><span class="place">Ki·3</span><span><b>Salmon</b><small>2× <i style="background:#1672DB"></i></small></span><span class="date">21 May 2026</span></li>
+                <li><span class="place">Ce·5</span><span><b>Raspberries</b><small>3× <i style="background:#E64980"></i></small></span><span class="date">18 Jul 2026</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="holder him">
+            <p><img src="images/him.jpg?v=d56c6990" width="144" height="144" alt="">At the supermarket</p>
+            <div class="phone">
+              <div class="status">18:05</div>
+              <div class="search typed">Peas</div>
+              <ul class="foods">
+                <li class="match"><span class="place">Ce·3</span><span><b>Peas</b><small>1× <i style="background:#22A828"></i></small></span><span class="date">30 Sep 2025</span></li>
+              </ul>
+              <div class="keyboard">
+                <div><i>q</i><i>w</i><i>e</i><i>r</i><i>t</i><i>y</i><i>u</i><i>i</i><i>o</i><i>p</i></div>
+                <div><i>a</i><i>s</i><i>d</i><i>f</i><i>g</i><i>h</i><i>j</i><i>k</i><i>l</i></div>
+                <div><i>z</i><i>x</i><i>c</i><i>v</i><i>b</i><i>n</i><i>m</i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="frost-edge"></div>
+      <div class="wrap">
+        <h2><span class="sentence">Stop guessing.</span> <span class="sentence">Start eating.</span></h2>
+        <!-- Placeholder: becomes the link to Google Play (devops/release.md). -->
+        <p class="store">Coming soon to Google Play</p>
+        <p class="note">No sign-up, no ads, no tracking. <a href="en/privacy/">How we handle your data</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-label="Legal">
+        <a href="en/privacy/">Privacy policy</a>
+        <a href="en/terms/">Terms of use</a>
+        <a href="en/legal/">Legal notice</a>
+        <a href="en/delete-account/">Delete account</a>
+      </nav>
+      <a href="mailto:hello@frozebro.com">hello@frozebro.com</a>
+    </div>
+  </footer>
+  <script>
+    // The recipe comes together when it scrolls into view. Without JavaScript it is simply there.
+    const magic = document.querySelector('.magic');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      magic.classList.add('waiting');
+      new IntersectionObserver(([entry], observer) => {
+        if (!entry.isIntersecting) return;
+        magic.classList.replace('waiting', 'play');
+        observer.disconnect();
+      }, { threshold: 0.35 }).observe(magic);
+    }
+  </script>
+  <script src="versions.js"></script>
+</body>
+</html>
