@@ -113,12 +113,15 @@ html:has(.pages article:target) { scroll-behavior: auto; scroll-padding-top: 160
 .store { display: inline-block; margin: 0 0 14px; padding: 14px 24px; border: 1.5px solid var(--primary); border-radius: 16px; background: rgb(18 58 57 / 75%); font-weight: 700; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-/* A phone with a real screen of the app (images/screen-*.webp, 780 × 1600). */
-.phone { width: min(100%, 350px); margin-inline: auto; padding: 9px; border-radius: 46px; background: #050808; box-shadow: 0 0 0 1.5px rgb(255 255 255 / 24%), 0 40px 90px -20px rgb(0 0 0 / 75%); }
-.phone img { display: block; width: 100%; height: auto; border-radius: 37px; }
-/* Little on the screen: only its upper part, fading out. */
-.phone.cut { padding-bottom: 0; border-radius: 46px 46px 0 0; box-shadow: 0 0 0 1.5px rgb(255 255 255 / 24%); -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
-.phone.cut img { aspect-ratio: 780 / 1080; object-fit: cover; object-position: top; border-radius: 37px 37px 0 0; }
+/* A phone of no brand, with a real screen of the app (images/screen-*.webp, 780 × 1688). Every measure follows its width, --w. */
+.phone { --w: 340px; position: relative; flex: none; width: var(--w); margin-inline: auto; padding: calc(var(--w) * .026); border: calc(var(--w) * .009) solid #7C898A; border-radius: calc(var(--w) * .165); background: #050808; box-shadow: 0 40px 90px -20px rgb(0 0 0 / 75%); }
+.phone img { display: block; width: 100%; height: auto; border-radius: calc(var(--w) * .13); }
+/* The camera, and the button on the side. */
+.phone::before { content: ""; position: absolute; top: calc(var(--w) * .052); left: 50%; width: 27%; height: calc(var(--w) * .074); border-radius: calc(var(--w) * .04); background: #050808; transform: translateX(-50%); }
+.phone::after { content: ""; position: absolute; top: calc(var(--w) * .5); right: calc(var(--w) * -.017); width: calc(var(--w) * .009); height: calc(var(--w) * .2); border-radius: 0 3px 3px 0; background: #7C898A; }
+/* Only the upper part: the phone goes on under the edge of its section. */
+.phone.cut { align-self: end; padding-bottom: 0; border-bottom: 0; border-radius: calc(var(--w) * .165) calc(var(--w) * .165) 0 0; box-shadow: none; }
+.phone.cut img { aspect-ratio: 780 / 1000; object-fit: cover; object-position: top; border-radius: calc(var(--w) * .13) calc(var(--w) * .13) 0 0; }
 .i { flex: none; width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Hero */
@@ -144,8 +147,7 @@ html:has(.pages article:target) { scroll-behavior: auto; scroll-padding-top: 160
   .stage { position: absolute; top: 0; right: 0; width: max(100%, calc(var(--h) * 1376 / 768)); aspect-ratio: 1376 / 768; container-type: inline-size; }
   .stage > img { display: block; width: 100%; height: 100%; }
   /* The phone covers the glass panel drawn in the picture; its end goes under the edge of the hero. */
-  .hero .phone { position: absolute; top: 13%; left: 68.2%; width: 26.6%; padding: .8cqw; border-radius: 3.8cqw; }
-  .hero .phone img { border-radius: 3cqw; }
+  .hero .phone { --w: 26.6cqw; position: absolute; top: 13%; left: 68.2%; }
   .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(7 18 19 / 92%) 12%, rgb(7 18 19 / 60%) 32%, transparent 58%), linear-gradient(0deg, var(--background), transparent 12%); pointer-events: none; }
   .hero-text { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; width: 56%; padding-bottom: 17vh; }
   .hero h1 { max-width: 10.5em; }
@@ -161,7 +163,7 @@ html:has(.pages article:target) { scroll-behavior: auto; scroll-padding-top: 160
   .hero-text { padding-top: 44px; }
   .stage { order: 3; position: relative; margin-top: 36px; padding-bottom: 62vw; }
   .stage > img { position: absolute; bottom: 0; left: -52.8vw; width: 220vw; height: auto; max-width: none; -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 35%, #000 88%, transparent); }
-  .hero .phone { position: relative; width: min(100% - 80px, 330px); }
+  .hero .phone { --w: min(100vw - 80px, 330px); }
 }
 
 .menu { display: flex; gap: 28px; margin: 8px 0 0 auto; font-size: 16px; }
@@ -184,10 +186,15 @@ html { scroll-behavior: smooth; }
 .chapter:nth-of-type(odd) { background: #0C2022; }
 .chapter .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 40px 80px; }
 .chapter:nth-of-type(odd) .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
-.chapter:nth-of-type(odd) .phone { order: -1; }
+.chapter:nth-of-type(odd) .wrap > .phone { order: -1; }
 .chapter h2 { font-size: clamp(36px, 4.2vw, 58px); }
 .chapter .lead { margin: 0; }
 .chapter .lead + .lead { margin-top: 18px; }
+.lead .i { color: var(--primary); vertical-align: -.22em; }
+.chapter:has(.cut) { padding-bottom: 0; }
+.chapter:has(.cut) .wrap > div:first-child { padding-bottom: clamp(64px, 7vw, 100px); }
+#back .phone { --w: min(40vw, 430px); }
+#back img { aspect-ratio: 780 / 1040; }
 
 /* Good to know, and the questions */
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding-block: clamp(64px, 8vw, 110px) 0; }
@@ -210,7 +217,21 @@ html { scroll-behavior: smooth; }
 .sharing-in { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 48px; min-height: max(100svh, 680px); padding: 72px clamp(24px, 5vw, 96px); }
 .sharing h2 { max-width: 12em; }
 .sharing .lead { margin: 0; color: #F1E6DA; }
-.sharing .phone { width: 330px; }
+.sharing h3, .together h3 { margin: 0 0 12px; font-weight: 800; letter-spacing: -0.02em; }
+.sharing h3 { font-size: clamp(24px, 2.2vw, 34px); }
+.together h3 { font-size: clamp(36px, 4.2vw, 58px); line-height: 1.04; margin-bottom: 20px; }
+.together .wrap { max-width: 1180px; }
+@media (min-width: 861px) { .chapter.together .wrap { grid-template-columns: auto minmax(0, 1fr); } }
+.chapter.together .phones { order: -1; }
+/* Two people, two phones, one list. */
+.phones { display: flex; justify-content: center; align-self: center; align-items: flex-start; gap: 34px; }
+.phones .phone { --w: clamp(220px, 19vw, 270px); }
+.holder { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.holder > p { display: flex; align-items: center; gap: 9px; margin: 0; padding: 5px 17px 5px 5px; border-radius: 40px; background: rgb(5 12 12 / 78%); color: #FFFFFF; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.holder > p img { width: 42px; height: 42px; border: 2px solid #FFFFFF; border-radius: 50%; }
+.her .phone { transform: rotate(-3deg); }
+.him { margin-top: 50px; }
+.him .phone { transform: rotate(3deg); }
 
 /* Closing */
 .closing { position: relative; padding-block: clamp(110px, 15vw, 210px); background: radial-gradient(60% 80% at 50% 50%, #123A39, #0A1D1E); text-align: center; }
@@ -223,13 +244,20 @@ html { scroll-behavior: smooth; }
   .steps a { grid-template-columns: auto 1fr; column-gap: 16px; padding: 18px 20px; }
   .steps .i { grid-row: span 2; align-self: center; margin: 0; }
   .chapter .wrap, .chapter:nth-of-type(odd) .wrap { grid-template-columns: minmax(0, 1fr); }
-  .chapter:nth-of-type(odd) .phone { order: 0; }
-  .phone { width: min(100%, 320px); }
+  .chapter:nth-of-type(odd) .wrap > .phone { order: 0; }
+  .phone, #back .phone { --w: min(100vw - 56px, 320px); }
+  #back .phone { --w: min(100vw - 40px, 400px); }
+  .chapter:has(.cut) .wrap > div:first-child { padding-bottom: 0; }
+  .chapter.together .phones { order: 0; }
+  .phones { gap: 5vw; }
+  .phones .phone { --w: min(41vw, 250px); }
+  .holder > p { gap: 6px; padding-right: 11px; font-size: 13px; }
+  .holder > p img { width: 32px; height: 32px; }
+  .him { margin-top: 36px; }
   .facts { grid-template-columns: 1fr; gap: 28px; }
   .sharing > img { height: 110vw; object-position: 18% 50%; }
   .sharing::before { background: linear-gradient(transparent 50vw, #1C120A 108vw); }
   .sharing-in { grid-template-columns: 1fr; gap: 40px; min-height: 0; padding-block: 82vw 88px; }
-  .sharing .phone { width: min(100%, 320px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -239,16 +267,16 @@ html { scroll-behavior: smooth; }
 </head>
 <body class="home" id="top">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 4H5l2.6 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20.5 8H6"/></symbol>
+    <symbol id="cart" viewBox="0 0 24 24"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></symbol>
     <symbol id="drawers" viewBox="0 0 24 24"><rect x="5" y="2.500" width="14" height="19" rx="2.500"/><path d="M5 9h14M5 15h14M10.500 6h3M10.500 12h3M10.500 18h3"/></symbol>
-    <symbol id="stars" viewBox="0 0 24 24"><path d="M11 3l1.900 5.100L18 10l-5.100 1.900L11 17l-1.900-5.100L4 10l5.100-1.900zM19 15v5M16.500 17.500h5"/></symbol>
+    <symbol id="stars" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
   </svg>
   <main class="landing">
     <section class="hero">
       <!-- The phone is placed on the picture itself, so it always covers the glass panel drawn in it. -->
       <div class="stage">
         <img src="images/hero.jpg?v=b959ae4e" width="1376" height="768" alt="">
-        <div class="phone"><img src="images/screen-list-1.webp?v=aaf7a192" width="780" height="1600" alt="The list of Froze Bro: each food with its drawer, quantity and date, the oldest first"></div>
+        <div class="phone"><img src="images/screen-list-2.webp?v=9ef5b957" width="780" height="1688" alt="The list of Froze Bro: each food with its drawer, quantity and date, the oldest first"></div>
       </div>
       <header>
         <a class="brand" href="#top">
@@ -310,7 +338,7 @@ html { scroll-behavior: smooth; }
           <p class="lead">Type “chick” and see where the chicken is: garage, drawer 1, and cellar, drawer 3.</p>
           <p class="lead">Took something out? One swipe.</p>
         </div>
-        <div class="phone cut"><img src="images/screen-search-1.webp?v=f07e363b" width="780" height="1600" loading="lazy" alt="Search for “chick” in Froze Bro: chicken breast in the garage, drawer 1, and chicken thighs in the cellar, drawer 3"></div>
+        <div class="phone cut"><img src="images/screen-search-2.webp?v=528d61d1" width="780" height="1688" loading="lazy" alt="Search for “chick” in Froze Bro: chicken breast in the garage, drawer 1, and chicken thighs in the cellar, drawer 3"></div>
       </div>
     </section>
 
@@ -319,10 +347,10 @@ html { scroll-behavior: smooth; }
         <div>
           <p class="question">What can I cook?</p>
           <h2>Your freezer already knows what’s for dinner.</h2>
-          <p class="lead">Tap <span aria-hidden="true">✨</span><span class="sr">Recipes</span> and AI suggests recipes, starting with what’s been waiting longest.</p>
+          <p class="lead">Tap <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#stars"/></svg><span class="sr">Recipes</span> and AI suggests recipes, starting with what’s been waiting longest.</p>
           <p class="lead">You see what you have, in which drawer, and what’s missing.</p>
         </div>
-        <div class="phone"><img src="images/screen-recipe-1.webp?v=9a0811fa" width="780" height="1600" loading="lazy" alt="A recipe in Froze Bro, creamy chicken with peas. In your freezer: chicken breast, peas and spinach. Not in your freezer: cream and garlic, each with a cart to tap"></div>
+        <div class="phone"><img src="images/screen-recipe-2.webp?v=27d7e870" width="780" height="1688" loading="lazy" alt="A recipe in Froze Bro, creamy chicken with peas. In your freezer: chicken breast, peas and spinach. Not in your freezer: cream and garlic, each with a cart to tap"></div>
       </div>
     </section>
 
@@ -331,32 +359,62 @@ html { scroll-behavior: smooth; }
         <div>
           <p class="question">What do I need to buy?</p>
           <h2>Buy only what’s missing.</h2>
-          <p class="lead">Tap the cart next to cream and garlic in the recipe, and they’re on your shopping list.</p>
+          <p class="lead">Tap the cart <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#cart"/></svg> next to cream and garlic in the recipe, and they’re on your shopping list.</p>
           <p class="lead">And anything else you need: peas, toilet paper, coffee.</p>
         </div>
-        <div class="phone"><img src="images/screen-shopping-1.webp?v=4c0bcc06" width="780" height="1600" loading="lazy" alt="The shopping list of Froze Bro: cream, garlic, peas, toilet paper and coffee to buy; milk, eggs, bread and apples recently bought"></div>
+        <div class="phone"><img src="images/screen-shopping-2.webp?v=a06803b8" width="780" height="1688" loading="lazy" alt="The shopping list of Froze Bro: cream, garlic, peas, toilet paper and coffee to buy; milk, eggs, bread and apples recently bought"></div>
       </div>
     </section>
 
-    <section class="chapter">
+    <section class="chapter" id="back">
       <div class="wrap">
         <div>
           <p class="question">Back from the shop?</p>
           <h2>Straight into the right drawer.</h2>
           <p class="lead">Froze Bro remembers that peas go in the freezer. One tap, pick the drawer, done.</p>
         </div>
-        <div class="phone"><img src="images/screen-just-bought-1.webp?v=b65139a2" width="780" height="1600" loading="lazy" alt="The list of Froze Bro after the shopping: “Just bought. Into the freezer?” with peas to tap"></div>
+        <div class="phone cut"><img src="images/screen-just-bought-2.webp?v=4b333849" width="780" height="1688" loading="lazy" alt="The list of Froze Bro after the shopping: “Just bought. Into the freezer?” with peas to tap"></div>
       </div>
     </section>
 
+    <!-- Two people: first in two places, then in the same shop. -->
     <section class="sharing">
       <img src="images/kitchen.jpg?v=d39135a9" width="1376" height="768" loading="lazy" alt="A family cooking together in the kitchen">
       <div class="sharing-in">
         <div class="sharing-text">
           <h2>Everyone at home, on the same list.</h2>
-          <p class="lead">No more “do we still have peas?” And if you split up at the supermarket, what one picks up, the other sees ticked.</p>
+          <h3>One at home, one at the shop.</h3>
+          <p class="lead">Peas running low? Add them at home, and they’re on the list in the shop.</p>
         </div>
-        <div class="phone"><img src="images/screen-ticked-1.webp?v=c162a569" width="780" height="1600" loading="lazy" alt="The shared shopping list: cream has just been ticked, garlic, peas, toilet paper and coffee are still to buy"></div>
+        <div class="phones">
+          <div class="holder her">
+            <p><img src="images/her.jpg?v=655859b0" width="144" height="144" alt="">At home</p>
+            <div class="phone"><img src="images/screen-vegetables-2.webp?v=381ae709" width="780" height="1688" loading="lazy" alt="Her phone: the vegetables in the freezer, with one pack of peas left"></div>
+          </div>
+          <div class="holder him">
+            <p><img src="images/him.jpg?v=d56c6990" width="144" height="144" alt="">At the supermarket</p>
+            <div class="phone"><img src="images/screen-shopping-dark-2.webp?v=38afc86f" width="780" height="1688" loading="lazy" alt="His phone, with the dark theme: the shopping list, with peas on it"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter together">
+      <div class="wrap">
+        <div>
+          <h3>Two at the shop, half the time.</h3>
+          <p class="lead">Split up. What one picks up, the other sees ticked.</p>
+        </div>
+        <div class="phones">
+          <div class="holder her">
+            <p><img src="images/her.jpg?v=655859b0" width="144" height="144" alt="">By the fridges</p>
+            <div class="phone"><img src="images/screen-ticked-2.webp?v=f81598f3" width="780" height="1688" loading="lazy" alt="Her phone: she has just ticked cream on the shopping list"></div>
+          </div>
+          <div class="holder him">
+            <p><img src="images/him.jpg?v=d56c6990" width="144" height="144" alt="">Three aisles away</p>
+            <div class="phone"><img src="images/screen-ticked-dark-2.webp?v=0423c279" width="780" height="1688" loading="lazy" alt="His phone: the same list, with cream already ticked"></div>
+          </div>
+        </div>
       </div>
     </section>
 

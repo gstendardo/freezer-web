@@ -2,7 +2,8 @@
 // A new version: index.html is copied to indexv<number>.html and gets its line here. Removed before production.
 (() => {
   const VERSIONS = [
-    { file: 'index.html', name: 'Latest', about: 'real screens of the app' },
+    { file: 'index.html', name: 'Latest', about: 'new phones, two people' },
+    { file: 'indexv4.html', name: 'v4', about: 'real screens' },
     { file: 'indexv3.html', name: 'v3', about: 'animated' },
     { file: 'indexv2.html', name: 'v2', about: 'proposal' },
     { file: 'indexv1.html', name: 'v1', about: 'first site' },
