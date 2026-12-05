@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#081415">
+  <title>Froze Bro: know what’s in every drawer</title>
+  <meta name="description" content="See what’s in your freezer, cook with it and buy only what’s missing. One list for everyone at home.">
+  <link rel="canonical" href="https://gstendardo.github.io/freezer-web/">
+  <link rel="icon" href="favicon.svg?v=f77de9c6" type="image/svg+xml">
+  <link rel="preload" href="images/hero.jpg?v=b959ae4e" as="image">
+  <style>
+/* Colours: the tokens of the app (branding), light and dark. */
+:root {
+  --background: #F9FAFB;
+  --surface: #FFFFFF;
+  --text: #16302F;
+  --secondary: #4B5B5B;
+  --line: #DCE8E7;
+  --primary: #2BCFCE;
+  --link: #0E7C7C;
+  --tint: #E3F7F7;
+  --warning: #FFF1D6;
+  --warning-text: #5C3D00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0E1615;
+    --surface: #18221F;
+    --text: #E6EEED;
+    --secondary: #9AABA9;
+    --line: #2B3936;
+    --primary: #139E9E;
+    --link: #17B5B5;
+    --tint: #123A39;
+    --warning: #3A2F14;
+    --warning-text: #F2D28A;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--text);
+  font: 17px/1.55 system-ui, -apple-system, Roboto, sans-serif;
+}
+
+main { flex: 1; }
+.wrap { width: 100%; max-width: 1040px; margin-inline: auto; padding-inline: 24px; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+p { margin: 0 0 16px; }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+.note { font-size: 15px; color: var(--secondary); }
+
+/* Header and footer */
+.site-header { padding-block: 20px; }
+.brand { display: inline-flex; align-items: center; gap: 14px; color: var(--text); font-size: 24px; font-weight: 700; text-decoration: none; }
+.logo { display: block; width: 64px; height: 64px; }
+.logo-bg { fill: var(--primary); }
+.site-footer { border-top: 1px solid var(--line); padding-block: 28px; font-size: 15px; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+
+/* Legal texts */
+.text { max-width: 748px; padding-block: 24px 64px; }
+.text h1 { margin: 0 0 12px; font-size: 36px; font-weight: 800; letter-spacing: -0.015em; }
+.text h2 { margin: 36px 0 10px; font-size: 22px; }
+.text h3 { margin: 22px 0 4px; font-size: 17px; }
+.text ul { margin: 0 0 16px; padding-left: 22px; }
+.text li { margin-bottom: 8px; }
+.text address { font-style: normal; }
+.draft { padding: 12px 16px; border-radius: 12px; background: var(--warning); color: var(--warning-text); }
+
+/* Pages in the same file: only the one in the address is shown, instead of the landing page. */
+.pages, .pages article { display: none; }
+.pages:has(article:target), .pages article:target { display: block; }
+body:has(.pages article:target) .landing { display: none; }
+html:has(.pages article:target) { scroll-behavior: auto; scroll-padding-top: 160px; }
+.pages { flex: 1; }
+.pages .site-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.pages .text { max-width: 748px; }
+.pages .text h1 { font-size: clamp(32px, 5vw, 44px); line-height: 1.15; }
+.pages .text h2 { margin: 36px 0 10px; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; }
+.pages .note { margin-bottom: 16px; }
+.pages .draft { --warning: #3A2F14; --warning-text: #F2D28A; }
+
+/* Landing page. Always dark, in both themes: the pictures set the light. */
+.home {
+  --background: #081415;
+  --surface: #10201F;
+  --text: #F2F9F8;
+  --secondary: #B4C6C4;
+  --line: rgb(255 255 255 / 14%);
+  --primary: #2BCFCE;
+  --link: #4AE8E8;
+  color-scheme: dark;
+}
+
+.home h1, .home h2 { margin: 0 0 20px; font-weight: 800; line-height: 1.04; letter-spacing: -0.025em; }
+.sentence { display: block; }
+.home h1 { font-size: clamp(44px, 5.6vw, 92px); }
+.home h2 { font-size: clamp(36px, 4.6vw, 68px); }
+.home .lead { margin: 0 0 28px; font-size: clamp(19px, 1.5vw, 24px); color: var(--secondary); text-wrap: balance; }
+.home .note { margin: 0; color: var(--secondary); }
+.store { display: inline-block; margin: 0 0 14px; padding: 14px 24px; border: 1.5px solid var(--primary); border-radius: 16px; background: rgb(18 58 57 / 75%); font-weight: 700; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* A phone of no brand, with a real screen of the app (images/screen-*.webp, 780 × 1688). Every measure follows its width, --w. */
+.phone { --w: 340px; position: relative; flex: none; width: var(--w); margin-inline: auto; padding: calc(var(--w) * .026); border: calc(var(--w) * .009) solid #7C898A; border-radius: calc(var(--w) * .165); background: #050808; box-shadow: 0 40px 90px -20px rgb(0 0 0 / 75%); }
+.phone img { display: block; width: 100%; height: auto; border-radius: calc(var(--w) * .13); }
+/* The camera, and the button on the side. */
+.phone::before { content: ""; position: absolute; top: calc(var(--w) * .052); left: 50%; width: 27%; height: calc(var(--w) * .074); border-radius: calc(var(--w) * .04); background: #050808; transform: translateX(-50%); }
+.phone::after { content: ""; position: absolute; top: calc(var(--w) * .5); right: calc(var(--w) * -.017); width: calc(var(--w) * .009); height: calc(var(--w) * .2); border-radius: 0 3px 3px 0; background: #7C898A; }
+/* Only the upper part: the phone goes on under the edge of its section. */
+.phone.cut { align-self: end; padding-bottom: 0; border-bottom: 0; border-radius: calc(var(--w) * .165) calc(var(--w) * .165) 0 0; box-shadow: none; }
+.phone.cut img { aspect-ratio: 780 / 1000; object-fit: cover; object-position: top; border-radius: calc(var(--w) * .13) calc(var(--w) * .13) 0 0; }
+.i { flex: none; width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; background: #071213; }
+.hero header { position: relative; z-index: 3; padding: 28px clamp(24px, 5vw, 96px) 0; }
+.home .brand { gap: 20px; font-size: 32px; font-weight: 800; letter-spacing: -0.015em; }
+.home .logo { width: 96px; height: 96px; }
+.hero header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.languages { position: relative; font-size: 16px; }
+.languages summary { padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgb(8 20 21 / 70%); cursor: pointer; list-style: none; white-space: nowrap; }
+.languages summary::-webkit-details-marker { display: none; }
+.languages summary::after { content: " ▾"; }
+.languages :is(summary, button):focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.languages ul { position: absolute; top: calc(100% + 8px); right: 0; min-width: 160px; margin: 0; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); list-style: none; box-shadow: 0 16px 40px rgb(0 0 0 / 50%); }
+.languages a, .languages button { display: block; width: 100%; padding: 10px 14px; border: 0; border-radius: 9px; background: none; color: var(--text); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.languages :is(a, button):hover { background: rgb(255 255 255 / 9%); }
+.languages [aria-current] { color: var(--link); font-weight: 700; }
+.hero-text { position: relative; z-index: 2; padding-inline: clamp(24px, 5vw, 96px); }
+
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .hero { --h: max(100svh, 660px); height: var(--h); display: flex; flex-direction: column; }
+  /* The picture fills the hero from the top right corner, where the card is. */
+  .stage { position: absolute; top: 0; right: 0; width: max(100%, calc(var(--h) * 1376 / 768)); aspect-ratio: 1376 / 768; container-type: inline-size; }
+  .stage > img { display: block; width: 100%; height: 100%; }
+  /* The phone covers the glass panel drawn in the picture; its end goes under the edge of the hero. */
+  .hero .phone { --w: 26.6cqw; position: absolute; top: 13%; left: 68.2%; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(7 18 19 / 92%) 12%, rgb(7 18 19 / 60%) 32%, transparent 58%), linear-gradient(0deg, var(--background), transparent 12%); pointer-events: none; }
+  .hero-text { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; width: 56%; padding-bottom: 17vh; }
+  .hero h1 { max-width: 10.5em; }
+  .hero .lead { max-width: 15em; color: var(--text); }
+}
+
+/* Phones and upright tablets: text, phone, then the food. The picture is cut before its glass panel. */
+@media (max-width: 899px), (max-aspect-ratio: 5/4) {
+  .hero { display: flex; flex-direction: column; }
+  .hero header { padding-top: 20px; }
+  .home .logo { width: 64px; height: 64px; }
+  .home .brand { gap: 14px; font-size: 26px; }
+  .hero-text { padding-top: 44px; }
+  .stage { order: 3; position: relative; margin-top: 36px; padding-bottom: 62vw; }
+  .stage > img { position: absolute; bottom: 0; left: -52.8vw; width: 220vw; height: auto; max-width: none; -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 35%, #000 88%, transparent); }
+  .hero .phone { --w: min(100vw - 80px, 330px); }
+}
+
+.menu { display: flex; gap: 28px; margin: 8px 0 0 auto; font-size: 16px; }
+.menu a { color: var(--text); text-decoration: none; }
+.menu a:hover { color: var(--link); }
+@media (max-width: 899px), (max-aspect-ratio: 5/4) { .menu { display: none; } }
+html { scroll-behavior: smooth; }
+
+/* The three questions */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-block: 48px 0; }
+.steps a { display: grid; gap: 4px; padding: 24px; border: 1px solid var(--line); border-radius: 22px; background: rgb(255 255 255 / 5%); color: var(--text); text-decoration: none; transition: border-color .2s, background .2s; }
+.steps a:hover { border-color: var(--primary); background: rgb(43 207 206 / 10%); }
+.steps .i { width: 30px; height: 30px; margin-bottom: 10px; color: var(--link); }
+.steps b { font-size: 21px; line-height: 1.25; }
+.steps span { color: var(--secondary); }
+.question { margin: 0 0 14px; color: var(--link); font-size: 19px; font-weight: 700; }
+
+/* The chapters: on one side what you can do, on the other the phone that shows it; the sides alternate. */
+.chapter { padding-block: clamp(64px, 7vw, 100px); }
+.chapter:nth-of-type(odd) { background: #0C2022; }
+.chapter .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 40px 80px; }
+.chapter:nth-of-type(odd) .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.chapter:nth-of-type(odd) .wrap > .phone { order: -1; }
+.chapter h2 { font-size: clamp(36px, 4.2vw, 58px); }
+.chapter .lead { margin: 0; }
+.chapter .lead + .lead { margin-top: 18px; }
+.lead .i { color: var(--primary); vertical-align: -.22em; }
+.chapter:has(.cut) { padding-bottom: 0; }
+.chapter:has(.cut) .wrap > div:first-child { padding-bottom: clamp(64px, 7vw, 100px); }
+#back .phone { --w: min(40vw, 430px); }
+#back img { aspect-ratio: 780 / 1040; }
+
+/* Good to know, and the questions */
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding-block: clamp(64px, 8vw, 110px) 0; }
+.facts h3 { margin: 0 0 8px; font-size: 23px; }
+.facts p { margin: 0; color: var(--secondary); }
+.questions { max-width: 808px; padding-block: clamp(72px, 9vw, 120px); }
+.questions h2 { font-size: clamp(32px, 3.6vw, 48px); }
+.questions details { border-bottom: 1px solid var(--line); }
+.questions summary { display: flex; justify-content: space-between; gap: 20px; padding-block: 20px; font-size: 20px; font-weight: 600; cursor: pointer; list-style: none; }
+.questions summary::-webkit-details-marker { display: none; }
+.questions summary::after { content: "+"; color: var(--link); font-size: 26px; line-height: 1; }
+.questions [open] summary::after { content: "−"; }
+.questions summary:focus-visible, .steps a:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.questions details p { max-width: 62ch; color: var(--secondary); }
+
+/* Sharing */
+.sharing { position: relative; overflow: hidden; background: #1C120A; }
+.sharing > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 30%; }
+.sharing::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(0deg, rgb(20 12 6 / 92%), rgb(20 12 6 / 55%) 34%, transparent 62%); }
+.sharing-in { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 48px; min-height: max(100svh, 680px); padding: 72px clamp(24px, 5vw, 96px); }
+.sharing h2 { max-width: 12em; }
+.sharing .lead { margin: 0; color: #F1E6DA; }
+.sharing h3, .together h3 { margin: 0 0 12px; font-weight: 800; letter-spacing: -0.02em; }
+.sharing h3 { font-size: clamp(24px, 2.2vw, 34px); }
+.together h3 { font-size: clamp(36px, 4.2vw, 58px); line-height: 1.04; margin-bottom: 20px; }
+.together .wrap { max-width: 1180px; }
+@media (min-width: 861px) { .chapter.together .wrap { grid-template-columns: auto minmax(0, 1fr); } }
+.chapter.together .phones { order: -1; }
+/* Two people, two phones, one list. */
+.phones { display: flex; justify-content: center; align-self: center; align-items: flex-start; gap: 34px; }
+.phones .phone { --w: clamp(220px, 19vw, 270px); }
+.holder { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.holder > p { display: flex; align-items: center; gap: 9px; margin: 0; padding: 5px 17px 5px 5px; border-radius: 40px; background: rgb(5 12 12 / 78%); color: #FFFFFF; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.holder > p img { width: 42px; height: 42px; border: 2px solid #FFFFFF; border-radius: 50%; }
+.her .phone { transform: rotate(-3deg); }
+.him { margin-top: 50px; }
+.him .phone { transform: rotate(3deg); }
+
+/* Closing */
+.closing { position: relative; padding-block: clamp(110px, 15vw, 210px); background: radial-gradient(60% 80% at 50% 50%, #123A39, #0A1D1E); text-align: center; }
+.closing .wrap { position: relative; }
+.closing h2 { margin-bottom: 36px; font-size: clamp(44px, 7vw, 104px); }
+.frost-edge { position: absolute; inset: 0; pointer-events: none; background: url(images/frost.svg) center / cover, rgb(170 222 226 / 16%); opacity: .5; -webkit-mask-image: radial-gradient(50% 50%, transparent 80%, #000 141%); mask-image: radial-gradient(50% 50%, transparent 80%, #000 141%); }
+
+@media (max-width: 860px) {
+  .steps { grid-template-columns: 1fr; gap: 12px; padding-top: 24px; }
+  .steps a { grid-template-columns: auto 1fr; column-gap: 16px; padding: 18px 20px; }
+  .steps .i { grid-row: span 2; align-self: center; margin: 0; }
+  .chapter .wrap, .chapter:nth-of-type(odd) .wrap { grid-template-columns: minmax(0, 1fr); }
+  .chapter:nth-of-type(odd) .wrap > .phone { order: 0; }
+  .phone, #back .phone { --w: min(100vw - 56px, 320px); }
+  #back .phone { --w: min(100vw - 40px, 400px); }
+  .chapter:has(.cut) .wrap > div:first-child { padding-bottom: 0; }
+  .chapter.together .phones { order: 0; }
+  .phones { gap: 5vw; }
+  .phones .phone { --w: min(41vw, 250px); }
+  .holder > p { gap: 6px; padding-right: 11px; font-size: 13px; }
+  .holder > p img { width: 32px; height: 32px; }
+  .him { margin-top: 36px; }
+  .facts { grid-template-columns: 1fr; gap: 28px; }
+  .sharing > img { height: 110vw; object-position: 18% 50%; }
+  .sharing::before { background: linear-gradient(transparent 50vw, #1C120A 108vw); }
+  .sharing-in { grid-template-columns: 1fr; gap: 40px; min-height: 0; padding-block: 82vw 88px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+  </style>
+</head>
+<body class="home" id="top">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="cart" viewBox="0 0 24 24"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></symbol>
+    <symbol id="drawers" viewBox="0 0 24 24"><rect x="5" y="2.500" width="14" height="19" rx="2.500"/><path d="M5 9h14M5 15h14M10.500 6h3M10.500 12h3M10.500 18h3"/></symbol>
+    <symbol id="stars" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+  </svg>
+  <main class="landing">
+    <section class="hero">
+      <!-- The phone is placed on the picture itself, so it always covers the glass panel drawn in it. -->
+      <div class="stage">
+        <img src="images/hero.jpg?v=b959ae4e" width="1376" height="768" alt="">
+        <div class="phone"><img src="images/screen-list-2.webp?v=9ef5b957" width="780" height="1688" alt="The list of Froze Bro: each food with its drawer, quantity and date, the oldest first"></div>
+      </div>
+      <header>
+        <a class="brand" href="#top">
+        <svg class="logo" viewBox="0 0 100 100" width="96" height="96" aria-hidden="true">
+      <rect class="logo-bg" width="100" height="100" rx="24"/>
+      <g stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <rect x="26" y="16" width="48" height="68" rx="9"/>
+        <path d="M26 41H74M26 62H74M43 52H57M43 73H57"/>
+      </g>
+      <path d="M50.00 28.50L50.00 18.98M50.00 24.08L47.62 21.70M50.00 24.08L52.38 21.70M50.00 21.36L48.47 19.83M50.00 21.36L51.53 19.83M50.00 28.50L58.24 23.74M53.83 26.29L54.70 23.04M53.83 26.29L57.08 27.16M56.18 24.93L56.74 22.84M56.18 24.93L58.27 25.49M50.00 28.50L58.24 33.26M53.83 30.71L57.08 29.84M53.83 30.71L54.70 33.96M56.18 32.07L58.27 31.51M56.18 32.07L56.74 34.16M50.00 28.50L50.00 38.02M50.00 32.92L52.38 35.30M50.00 32.92L47.62 35.30M50.00 35.64L51.53 37.17M50.00 35.64L48.47 37.17M50.00 28.50L41.76 33.26M46.17 30.71L45.30 33.96M46.17 30.71L42.92 29.84M43.82 32.07L43.26 34.16M43.82 32.07L41.73 31.51M50.00 28.50L41.76 23.74M46.17 26.29L42.92 27.16M46.17 26.29L45.30 23.04M43.82 24.93L41.73 25.49M43.82 24.93L43.26 22.84" stroke="#fff" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+    </svg>
+          <span>Froze Bro</span>
+        </a>
+        <nav class="menu" aria-label="Page">
+          <a href="#freezer">Freezer</a>
+          <a href="#recipes">Recipes</a>
+          <a href="#shopping">Shopping</a>
+          <a href="#questions">Questions</a>
+        </nav>
+        <details class="languages">
+          <summary aria-label="Language: English">English</summary>
+          <ul>
+            <li><button type="button" lang="en" aria-current="page">English</button></li>
+            <li><button type="button" lang="de">Deutsch</button></li>
+            <li><button type="button" lang="fr">Français</button></li>
+            <li><button type="button" lang="it">Italiano</button></li>
+            <li><button type="button" lang="es">Español</button></li>
+          </ul>
+        </details>
+        <script>
+          document.querySelector('.languages ul').addEventListener('click', event => {
+            const choice = event.target.closest('a, button');
+            if (!choice) return;
+            choice.closest('details').open = false;
+          });
+        </script>
+      </header>
+      <div class="hero-text">
+        <h1>Know what’s in every drawer.</h1>
+        <p class="lead">See what you have, cook with it, buy only what’s missing.</p>
+        <!-- Placeholder: becomes the link to Google Play (devops/release.md). -->
+        <p class="store">Coming soon to Google Play</p>
+        <p class="note">No sign-up. Start right away.</p>
+      </div>
+    </section>
+
+    <!-- One dinner, told in three steps: the last peas go from the freezer to the recipe, to the shopping list and back. -->
+    <nav class="steps wrap" aria-label="What Froze Bro does">
+      <a href="#freezer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#drawers"/></svg><b>What do I have?</b><span>Every freezer, drawer by drawer.</span></a>
+      <a href="#recipes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#stars"/></svg><b>What can I cook?</b><span>Recipes from what’s already there.</span></a>
+      <a href="#shopping"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#cart"/></svg><b>What do I need to buy?</b><span>Only what’s missing.</span></a>
+    </nav>
+
+    <section class="chapter" id="freezer">
+      <div class="wrap">
+        <div>
+          <p class="question">What do I have?</p>
+          <h2>Every freezer, every drawer, and when it went in.</h2>
+          <p class="lead">Type “chick” and see where the chicken is: garage, drawer 1, and cellar, drawer 3.</p>
+          <p class="lead">Took something out? One swipe.</p>
+        </div>
+        <div class="phone cut"><img src="images/screen-search-2.webp?v=528d61d1" width="780" height="1688" loading="lazy" alt="Search for “chick” in Froze Bro: chicken breast in the garage, drawer 1, and chicken thighs in the cellar, drawer 3"></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="recipes">
+      <div class="wrap">
+        <div>
+          <p class="question">What can I cook?</p>
+          <h2>Your freezer already knows what’s for dinner.</h2>
+          <p class="lead">Tap <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#stars"/></svg><span class="sr">Recipes</span> and AI suggests recipes, starting with what’s been waiting longest.</p>
+          <p class="lead">You see what you have, in which drawer, and what’s missing.</p>
+        </div>
+        <div class="phone"><img src="images/screen-recipe-2.webp?v=27d7e870" width="780" height="1688" loading="lazy" alt="A recipe in Froze Bro, creamy chicken with peas. In your freezer: chicken breast, peas and spinach. Not in your freezer: cream and garlic, each with a cart to tap"></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="shopping">
+      <div class="wrap">
+        <div>
+          <p class="question">What do I need to buy?</p>
+          <h2>Buy only what’s missing.</h2>
+          <p class="lead">Tap the cart <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#cart"/></svg> next to cream and garlic in the recipe, and they’re on your shopping list.</p>
+          <p class="lead">And anything else you need: peas, toilet paper, coffee.</p>
+        </div>
+        <div class="phone"><img src="images/screen-shopping-2.webp?v=a06803b8" width="780" height="1688" loading="lazy" alt="The shopping list of Froze Bro: cream, garlic, peas, toilet paper and coffee to buy; milk, eggs, bread and apples recently bought"></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="back">
+      <div class="wrap">
+        <div>
+          <p class="question">Back from the shop?</p>
+          <h2>Straight into the right drawer.</h2>
+          <p class="lead">Froze Bro remembers that peas go in the freezer. One tap, pick the drawer, done.</p>
+        </div>
+        <div class="phone cut"><img src="images/screen-just-bought-2.webp?v=4b333849" width="780" height="1688" loading="lazy" alt="The list of Froze Bro after the shopping: “Just bought. Into the freezer?” with peas to tap"></div>
+      </div>
+    </section>
+
+    <!-- Two people: first in two places, then in the same shop. -->
+    <section class="sharing">
+      <img src="images/kitchen.jpg?v=d39135a9" width="1376" height="768" loading="lazy" alt="A family cooking together in the kitchen">
+      <div class="sharing-in">
+        <div class="sharing-text">
+          <h2>Everyone at home, on the same list.</h2>
+          <h3>One at home, one at the shop.</h3>
+          <p class="lead">Peas running low? Add them at home, and they’re on the list in the shop.</p>
+        </div>
+        <div class="phones">
+          <div class="holder her">
+            <p><img src="images/her.jpg?v=655859b0" width="144" height="144" alt="">At home</p>
+            <div class="phone"><img src="images/screen-vegetables-2.webp?v=381ae709" width="780" height="1688" loading="lazy" alt="Her phone: the vegetables in the freezer, with one pack of peas left"></div>
+          </div>
+          <div class="holder him">
+            <p><img src="images/him.jpg?v=d56c6990" width="144" height="144" alt="">At the supermarket</p>
+            <div class="phone"><img src="images/screen-shopping-dark-2.webp?v=38afc86f" width="780" height="1688" loading="lazy" alt="His phone, with the dark theme: the shopping list, with peas on it"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter together">
+      <div class="wrap">
+        <div>
+          <h3>Two at the shop, half the time.</h3>
+          <p class="lead">Split up. What one picks up, the other sees ticked.</p>
+        </div>
+        <div class="phones">
+          <div class="holder her">
+            <p><img src="images/her.jpg?v=655859b0" width="144" height="144" alt="">By the fridges</p>
+            <div class="phone"><img src="images/screen-ticked-2.webp?v=f81598f3" width="780" height="1688" loading="lazy" alt="Her phone: she has just ticked cream on the shopping list"></div>
+          </div>
+          <div class="holder him">
+            <p><img src="images/him.jpg?v=d56c6990" width="144" height="144" alt="">Three aisles away</p>
+            <div class="phone"><img src="images/screen-ticked-dark-2.webp?v=0423c279" width="780" height="1688" loading="lazy" alt="His phone: the same list, with cream already ticked"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts wrap" aria-label="Good to know">
+      <div><h3>Works offline</h3><p>No signal in the cellar? Add and take out anyway. It syncs later.</p></div>
+      <div><h3>No sign-up</h3><p>Open it and start. Your email is only for sharing, or for getting your list back on a new phone.</p></div>
+      <div><h3>No ads</h3><p>And no tracking. Just your food.</p></div>
+    </section>
+
+    <section class="questions wrap" id="questions">
+      <h2>Questions</h2>
+      <details><summary>How does it know what’s in my freezer?</summary><p>You tell it. Type a name or tap a suggestion, pick the drawer, done: today’s date is already there. When you take something out, one swipe updates the list.</p></details>
+      <details><summary>Can we use it together?</summary><p>Yes, up to 5 people. Invite the people you live with by link, code or QR code. Everyone sees the same freezers and the same shopping list.</p></details>
+      <details><summary>Does it work without a signal?</summary><p>Yes. Add, take out and tick things offline, and your phone sends the changes when it’s back online. Only the first start, new recipes and sharing need a connection.</p></details>
+      <details><summary>Does it tell me when food goes off?</summary><p>No expiry alarms. You see the day each thing went in, oldest first, and you decide. Recipes start with the oldest food too.</p></details>
+    </section>
+
+    <section class="closing">
+      <div class="frost-edge"></div>
+      <div class="wrap">
+        <h2><span class="sentence">Stop guessing.</span> <span class="sentence">Start eating.</span></h2>
+        <!-- Placeholder: becomes the link to Google Play (devops/release.md). -->
+        <p class="store">Coming soon to Google Play</p>
+        <p class="note">No sign-up, no ads, no tracking. <a href="#privacy">How we handle your data</a></p>
+      </div>
+    </section>
+  </main>
+  <!-- The other pages, for now in this file (placeholders until production): the address decides which one is shown,
+       e.g. index.html#privacy. In production each one has its own address (devops/release.md). -->
+  <div class="pages">
+    <header class="site-header wrap">
+      <a class="brand" href="#top">
+        <svg class="logo" viewBox="0 0 100 100" width="96" height="96" aria-hidden="true">
+      <rect class="logo-bg" width="100" height="100" rx="24"/>
+      <g stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <rect x="26" y="16" width="48" height="68" rx="9"/>
+        <path d="M26 41H74M26 62H74M43 52H57M43 73H57"/>
+      </g>
+      <path d="M50.00 28.50L50.00 18.98M50.00 24.08L47.62 21.70M50.00 24.08L52.38 21.70M50.00 21.36L48.47 19.83M50.00 21.36L51.53 19.83M50.00 28.50L58.24 23.74M53.83 26.29L54.70 23.04M53.83 26.29L57.08 27.16M56.18 24.93L56.74 22.84M56.18 24.93L58.27 25.49M50.00 28.50L58.24 33.26M53.83 30.71L57.08 29.84M53.83 30.71L54.70 33.96M56.18 32.07L58.27 31.51M56.18 32.07L56.74 34.16M50.00 28.50L50.00 38.02M50.00 32.92L52.38 35.30M50.00 32.92L47.62 35.30M50.00 35.64L51.53 37.17M50.00 35.64L48.47 37.17M50.00 28.50L41.76 33.26M46.17 30.71L45.30 33.96M46.17 30.71L42.92 29.84M43.82 32.07L43.26 34.16M43.82 32.07L41.73 31.51M50.00 28.50L41.76 23.74M46.17 26.29L42.92 27.16M46.17 26.29L45.30 23.04M43.82 24.93L41.73 25.49M43.82 24.93L43.26 22.84" stroke="#fff" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+    </svg>
+        <span>Froze Bro</span>
+      </a>
+      <a href="#top">‹ Home</a>
+    </header>
+    <article class="wrap text" id="privacy" data-title="Privacy policy · Froze Bro">
+    <h1>Privacy policy</h1>
+    <p class="note">Last updated: 4 December 2026</p>
+    <p class="draft"><strong>Draft.</strong> This text is not final, and the details in [BRACKETS] are still missing.</p>
+    <p>This policy covers the Froze Bro app and this website. It follows the Swiss Federal Act on Data Protection (FADP) and the EU General Data Protection Regulation (GDPR).</p>
+
+    <h2>In short</h2>
+    <ul>
+      <li>You can use the app without giving your name or email.</li>
+      <li>There are no ads and no tracking, and we don’t sell your data.</li>
+      <li>Your freezer list and your shopping list are stored on your phone and on our servers in the United States.</li>
+      <li>If you ask for recipes, the contents of your freezer list go to an AI service, without your email or account. Your shopping list doesn’t.</li>
+      <li>You can delete your account in the app at any time.</li>
+    </ul>
+
+    <h2>Who is responsible</h2>
+    <p>[OWNER 1] and [OWNER 2], [POSTAL ADDRESS]. Write to us at <a href="mailto:hello@frozebro.com">hello@frozebro.com</a>.</p>
+
+    <h2>What we use, and why</h2>
+    <h3>Your freezer list</h3>
+    <p>Your freezers, foods, quantities, dates and tags, and the names you have used before, which we use for suggestions. We store them to show you the list, keep it in sync and share it with your household. Please don’t write personal information in food names.</p>
+    <h3>Your shopping list</h3>
+    <p>What you want to buy and what you have bought: the names, how many times you bought each thing, and when you added it, last bought it and put it in the freezer. We store them to show you the list, suggest what you often buy, remind you to put bought food in the freezer, and keep the list in sync with your household. We don’t use it for advertising, and we don’t send it to the AI service. Please don’t write personal information here either.</p>
+    <h3>Your account</h3>
+    <p>When you start, the app creates an account with a random identifier. We store when it was created and when it was last used. Your phone keeps the access key; we store only a fingerprint of it.</p>
+    <h3>Your email, only if you add it</h3>
+    <p>We use it to restore your list on a new phone and to let you share it. We send a code to check that the address is yours, and keep a record of the latest code request for that address. If you continue with Google, we receive your email address and your Google account identifier.</p>
+    <h3>Your household</h3>
+    <p>Everyone in a household sees and can change the same freezer list and shopping list. The app doesn’t show who added or bought something. Members don’t see each other’s email address.</p>
+    <h3>Recipes</h3>
+    <p>When you ask for recipes, we send an AI service the names, quantities, dates and tags of your foods, the names of the freezers they are in, your recipe options, the titles of recipes already shown and the app language. We never send your shopping list, your email or your account identifier. Nothing is sent if you don’t use recipes.</p>
+    <h3>Feedback</h3>
+    <p>What you write in “Send feedback” reaches us by email, with the topic you chose. Your email address, your lists and technical information are not attached. The message stays in our mailbox.</p>
+    <h3>Technical data</h3>
+    <p>Our servers receive your IP address with every request. We use it to limit abuse and keep the service secure. It can appear in technical logs, which are kept for a limited time.</p>
+
+    <h2>Legal bases under the GDPR</h2>
+    <ul>
+      <li><strong>Providing the app you asked for</strong> (Art. 6(1)(b)): your freezer list, shopping list, account, email, household and recipes.</li>
+      <li><strong>Our legitimate interests</strong> (Art. 6(1)(f)): security, preventing abuse, and reading your feedback to improve the app.</li>
+    </ul>
+
+    <h2>Who processes data for us</h2>
+    <ul>
+      <li><strong>Google Cloud:</strong> servers and database, in the United States.</li>
+      <li><strong>Anthropic:</strong> the AI service (Claude) that writes the recipes, in the United States.</li>
+      <li><strong>Mailgun:</strong> sends the code emails and delivers your feedback to us, through its EU service.</li>
+      <li><strong>Expo:</strong> delivers app updates, in the United States. It receives your IP address and technical information about the app and phone.</li>
+      <li><strong>GitHub:</strong> hosts this website, in the United States.</li>
+    </ul>
+    <p>Google also processes data under its own terms when you install the app from Google Play or continue with Google.</p>
+    <p>For transfers to countries without an equivalent level of data protection, we rely on the safeguards the law provides, such as standard contractual clauses or the Data Privacy Framework. Write to us for details.</p>
+
+    <h2>How long we keep it</h2>
+    <ul>
+      <li><strong>Your lists and account:</strong> until you delete them. Inactive accounts are not deleted automatically.</li>
+      <li><strong>When you delete your account:</strong> your account, your email and the record of its code requests are deleted from our database at once. If you own the household, its freezer list and shopping list are deleted too. If you are a member of someone else’s household, what you added to its lists stays there.</li>
+      <li><strong>Invitation codes:</strong> we keep old codes so that they are never used again. They contain no name or email.</li>
+      <li><strong>Feedback:</strong> until we no longer need it, or until you ask us to delete it and we can identify your message.</li>
+    </ul>
+    <p>See <a href="#delete-account">how to delete your account</a>.</p>
+
+    <h2>Your rights</h2>
+    <p>You can ask to see, correct, delete, restrict or receive a copy of your personal data, and you can object to its use. You can export your freezer list in the app: Settings › Export my data (CSV). For a copy of your shopping list, and for everything else, write to <a href="mailto:hello@frozebro.com">hello@frozebro.com</a>. If you never added an email, we may be unable to tell which account is yours.</p>
+    <p>You can also complain to a data protection authority: in Switzerland, the Federal Data Protection and Information Commissioner (FDPIC); in the EU, the authority of the country where you live.</p>
+
+    <h2>This website</h2>
+    <p>This website sets no cookies and uses no analytics or external fonts. GitHub, which hosts it, receives your IP address and may log it for security.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, we publish the new version here with a new date.</p>
+    </article>
+
+    <article class="wrap text" id="terms" data-title="Terms of use · Froze Bro">
+    <h1>Terms of use</h1>
+    <p class="note">Last updated: 2 December 2026</p>
+    <p class="draft"><strong>Draft.</strong> This text is not final, and the details in [BRACKETS] are still missing.</p>
+    <p>These terms apply when you use the Froze Bro app. By continuing in the app, you accept them. The app is provided by [OWNER 1] and [OWNER 2] (see the <a href="#legal">legal notice</a>).</p>
+
+    <h2>What Froze Bro does</h2>
+    <p>Froze Bro helps you keep a list of what is in your freezers, share it with your household and get recipe ideas. It is for personal, non-commercial use.</p>
+
+    <h2>Price</h2>
+    <p>Froze Bro is free to use today. In the future, some features, new or existing, may require payment. We will show the price before you buy, and you will never be charged unless you expressly agree. If you choose not to pay, you can still export your list and delete your account.</p>
+
+    <h2>Your list</h2>
+    <ul>
+      <li>What you write stays yours. You allow us to store and process it only to run the app.</li>
+      <li><strong>If you haven’t added an email or Google account, we can’t restore your list</strong> when you lose your phone, uninstall the app or clear its data.</li>
+      <li>You can export your list at any time. We recommend keeping a copy if it matters to you.</li>
+    </ul>
+
+    <h2>Sharing</h2>
+    <p>Anyone with a valid invitation code can join your household, and then see, change and delete everything in the list. Share the code only with people you trust. If you own the household, you can cancel the code or remove everyone in Settings. Joining another household deletes your own list; the app warns you first if you have something to lose.</p>
+
+    <h2>Food safety</h2>
+    <p>Froze Bro shows the dates you enter. It doesn’t know whether a food is still safe to eat. Always check the food itself, its packaging and the official advice on storage.</p>
+
+    <h2>Recipes</h2>
+    <p>Recipes are written by an AI and can contain mistakes. Nobody checks them before you see them. Always check the ingredients for allergies and intolerances, and make sure that food is thawed and cooked properly.</p>
+
+    <h2>Fair use</h2>
+    <p>Don’t use the app to break the law, disrupt the service, access other people’s lists without permission or make automated requests. We may limit or block access in these cases.</p>
+
+    <h2>Availability</h2>
+    <p>We work to keep the app running, but can’t promise that it will always be available or free of errors. We may change or end features, and may require an update to keep using the app. If we close the service, we will give reasonable notice where possible, so that you can export your list.</p>
+
+    <h2>Liability</h2>
+    <p>We are liable without limit for damage caused intentionally or by gross negligence, for injury to life, body or health, and wherever the law doesn’t allow a limit. Otherwise, our liability is excluded as far as the law allows, including for spoiled food and lost lists. Your legal rights as a consumer are not affected.</p>
+
+    <h2>Ending</h2>
+    <p>You can stop at any time by <a href="#delete-account">deleting your account</a>.</p>
+
+    <h2>Changes to these terms</h2>
+    <p>If these terms change, we publish the new version here with a new date. A change never makes you pay for something without your express agreement.</p>
+
+    <h2>Law and courts</h2>
+    <p>Swiss law applies. If you are a consumer, you also keep the protection of the mandatory laws of the country where you live. The courts of [PLACE] are responsible, unless the law gives you the right to another court.</p>
+
+    <h2>Contact</h2>
+    <p><a href="mailto:hello@frozebro.com">hello@frozebro.com</a></p>
+    </article>
+
+    <article class="wrap text" id="legal" data-title="Legal notice · Froze Bro">
+    <h1>Legal notice</h1>
+    <p class="note">Last updated: 2 December 2026</p>
+    <p class="draft"><strong>Draft.</strong> This text is not final, and the details in [BRACKETS] are still missing.</p>
+    <h2>Responsible for the app and this website</h2>
+    <address>[OWNER 1]<br>[OWNER 2]<br>[POSTAL ADDRESS]</address>
+    <h2>Contact</h2>
+    <p><a href="mailto:hello@frozebro.com">hello@frozebro.com</a></p>
+    </article>
+
+    <article class="wrap text" id="delete-account" data-title="Delete your Froze Bro account · Froze Bro">
+    <h1>Delete your Froze Bro account</h1>
+    <h2>In the app</h2>
+    <p>Settings › Delete account. It is deleted at once.</p>
+    <h2>No longer have the app?</h2>
+    <p>Write to <a href="mailto:hello@frozebro.com">hello@frozebro.com</a> from the email linked to your list. We delete the account within 30 days and confirm by email.</p>
+    <p>If you never added an email, delete the account in the app. We can’t tell from outside the app which account is yours.</p>
+    <h2>What is deleted</h2>
+    <ul>
+      <li><strong>You use the app alone:</strong> your account, your email, your freezers, foods and tags, and your shopping list.</li>
+      <li><strong>You own a household:</strong> the same, and the people who share your lists lose them too. They start again with empty lists.</li>
+      <li><strong>You are a member of a household:</strong> your account. The lists and what you added to them stay with the others.</li>
+    </ul>
+    <p>This can’t be undone. To keep a copy of your freezer list, first use Settings › Export my data (CSV).</p>
+    <p>More in the <a href="#privacy">privacy policy</a>.</p>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-label="Legal">
+        <a href="#privacy">Privacy policy</a>
+        <a href="#terms">Terms of use</a>
+        <a href="#legal">Legal notice</a>
+        <a href="#delete-account">Delete account</a>
+      </nav>
+      <a href="mailto:hello@frozebro.com">hello@frozebro.com</a>
+    </div>
+  </footer>
+  <script>
+    // Moving between the pages of this file: the title, and always from the top of a legal page.
+    const landingTitle = document.title;
+    const showPage = () => {
+      const page = document.getElementById(location.hash.slice(1))?.closest('.pages article');
+      document.title = page ? page.dataset.title : landingTitle;
+      if (page) scrollTo(0, 0);
+    };
+    addEventListener('hashchange', showPage);
+    addEventListener('load', showPage);
+  </script>
+  <script src="versions.js"></script>
+</body>
+</html>
