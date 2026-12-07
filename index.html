@@ -149,6 +149,7 @@ html:has(.pages article:target) { scroll-behavior: auto; scroll-padding-top: 160
 .languages a, .languages button { display: block; width: 100%; padding: 10px 14px; border: 0; border-radius: 9px; background: none; color: var(--text); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
 .languages :is(a, button):hover { background: rgb(255 255 255 / 9%); }
 .languages [aria-current] { color: var(--link); font-weight: 700; }
+.languages .separator { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
 .hero-text { position: relative; z-index: 2; padding-inline: clamp(24px, 5vw, 96px); }
 
 @media (min-width: 900px) and (min-aspect-ratio: 5/4) {
@@ -317,6 +318,7 @@ html { scroll-behavior: smooth; }
             <li><button type="button" lang="fr">Français</button></li>
             <li><button type="button" lang="it">Italiano</button></li>
             <li><button type="button" lang="es">Español</button></li>
+            <li class="separator"><a href="Prototype.html" target="_blank" rel="noopener">Prototype</a></li>
           </ul>
         </details>
         <script>
