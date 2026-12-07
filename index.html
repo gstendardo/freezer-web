@@ -119,6 +119,8 @@ html:has(.pages article:target) { scroll-behavior: auto; scroll-padding-top: 160
 /* The camera, and the button on the side. */
 .phone::before { content: ""; position: absolute; top: calc(var(--w) * .052); left: 50%; width: 27%; height: calc(var(--w) * .074); border-radius: calc(var(--w) * .04); background: #050808; transform: translateX(-50%); }
 .phone::after { content: ""; position: absolute; top: calc(var(--w) * .5); right: calc(var(--w) * -.017); width: calc(var(--w) * .009); height: calc(var(--w) * .2); border-radius: 0 3px 3px 0; background: #7C898A; }
+/* The whole screen, fading out a little at the end: the first foods are enough. */
+.phone.fade { -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
 /* Only the upper part of the screen (the picture is already cut): the phone fades out at the cut, no hard edge. */
 .phone.cut { padding-bottom: 0; border-bottom: 0; border-radius: calc(var(--w) * .165) calc(var(--w) * .165) 0 0; box-shadow: none; -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
 .phone.cut img { border-radius: calc(var(--w) * .13) calc(var(--w) * .13) 0 0; }
@@ -274,7 +276,7 @@ html { scroll-behavior: smooth; }
       <!-- The phone is placed on the picture itself, so it always covers the glass panel drawn in it. -->
       <div class="stage">
         <img src="images/hero.jpg?v=b959ae4e" width="1376" height="768" alt="">
-        <div class="phone"><img src="images/screen-list-3.webp?v=68f4c5b6" width="780" height="1688" alt="The list of Froze Bro: each food with its freezer and drawer, quantity, tags and date, the oldest first"></div>
+        <div class="phone fade"><img src="images/screen-list-4.webp?v=d1c26bb2" width="780" height="1688" alt="The list of Froze Bro: peas, broccoli, button mushrooms, Brussels sprouts, trout, salmon fillet, broad beans and chicken breast, each with its freezer and drawer, quantity, tags and date, the oldest first"></div>
       </div>
       <header>
         <a class="brand" href="#top">
@@ -329,10 +331,10 @@ html { scroll-behavior: smooth; }
         <div>
           <p class="question">What do I have?</p>
           <h2>Every freezer, every drawer, and when it went in.</h2>
-          <p class="lead">Type a few letters, tap Meat and Vegetables: you see what you have and where it is.</p>
+          <p class="lead">Type a few letters, tap Vegetables: you see what you have and where it is.</p>
           <p class="lead">Took one out? Swipe right: one less.</p>
         </div>
-        <div class="phone cut"><img src="images/screen-search-3.webp?v=cc19e586" width="780" height="1000" loading="lazy" alt="Search for “chi” with Meat and Vegetables in Froze Bro: chicken soup, chili con carne, chicken curry and chicken stir-fry, each with its drawer; the chicken soup swiped right, −1, 2 left"></div>
+        <div class="phone cut"><img src="images/screen-search-4.webp?v=ca6f29ea" width="780" height="1000" loading="lazy" alt="Search for “br” with Vegetables in Froze Bro: broccoli, Brussels sprouts and broad beans, each with its drawer; the broccoli swiped right, −1, 2 left"></div>
       </div>
     </section>
 
@@ -354,14 +356,14 @@ html { scroll-behavior: smooth; }
             <h3>AI suggests recipes from what’s in your freezer.</h3>
             <p class="lead">For each one you see what you already have and what’s missing.</p>
           </div>
-          <div class="phone"><img src="images/screen-recipes-3.webp?v=889f4245" width="780" height="1688" loading="lazy" alt="Three recipes in Froze Bro: creamy chicken with peas, mushroom and spinach risotto, trout with basil butter, each with what is in your freezer and what is not"></div>
+          <div class="phone"><img src="images/screen-recipes-4.webp?v=241edba6" width="780" height="1688" loading="lazy" alt="Three recipes in Froze Bro: chicken and broccoli stir-fry, salmon with roasted Brussels sprouts, broad bean and basil pasta, each with what is in your freezer and what is not"></div>
         </div>
         <div class="beat">
           <div>
-            <h3>Missing cream? Tap it.</h3>
-            <p class="lead">The recipe shows in which drawer each food is. Tap what’s missing, and it’s on your shopping list.</p>
+            <h3>Missing ginger? Tap it.</h3>
+            <p class="lead">The recipe shows in which drawer each food is, and how to cook it. Tap only what you don’t have at home, and it’s on your shopping list.</p>
           </div>
-          <div class="phone cut"><img src="images/screen-recipe-3.webp?v=8b8b782f" width="780" height="1000" loading="lazy" alt="A recipe in Froze Bro, creamy chicken with peas: peas, chicken breast and spinach with their drawers; cream and garlic, not in your freezer, ticked for the shopping list"></div>
+          <div class="phone"><img src="images/screen-recipe-4.webp?v=c32bd2da" width="780" height="1688" loading="lazy" alt="A recipe in Froze Bro, chicken and broccoli stir-fry: chicken breast and broccoli with their drawers; ginger and soy sauce, not in your freezer, ticked for the shopping list, rice not; then the three steps"></div>
         </div>
       </div>
     </section>
@@ -374,18 +376,18 @@ html { scroll-behavior: smooth; }
         </div>
         <div class="beat">
           <div>
-            <h3>Cream and garlic are already there.</h3>
+            <h3>Ginger and soy sauce are already there.</h3>
             <p class="lead">Add anything else you need: toilet paper, milk.</p>
             <p class="lead">At the shop, tap what you take: it moves down to recently bought.</p>
           </div>
-          <div class="phone"><img src="images/screen-shopping-3.webp?v=2a28faa2" width="780" height="1688" loading="lazy" alt="The shopping list of Froze Bro: parmesan, peas, toilet paper, milk, courgettes, cream and garlic to buy; eggs, butter, dish soap, pasta and bread recently bought"></div>
+          <div class="phone"><img src="images/screen-shopping-4.webp?v=b96d3f32" width="780" height="1688" loading="lazy" alt="The shopping list of Froze Bro: peas, toilet paper, milk, ginger and soy sauce to buy; eggs, butter, dish soap, pasta and bread recently bought"></div>
         </div>
         <div class="beat">
           <div>
             <h3>Back home?</h3>
             <p class="lead">Froze Bro shows what goes in the freezer. One tap, pick the drawer, done.</p>
           </div>
-          <div class="phone cut"><img src="images/screen-just-bought-4.webp?v=48cba4ea" width="780" height="800" loading="lazy" alt="The top of the freezer list after the shopping: “Just bought. Into the freezer?” with chicken breast to tap"></div>
+          <div class="phone cut"><img src="images/screen-just-bought-5.webp?v=12d0b371" width="780" height="800" loading="lazy" alt="The top of the freezer list after the shopping: “Just bought. Into the freezer?” with peas to tap"></div>
         </div>
       </div>
     </section>
@@ -400,11 +402,11 @@ html { scroll-behavior: smooth; }
         <div class="phones">
           <div class="holder">
             <p><span class="faces"><img src="images/her.jpg?v=655859b0" width="144" height="144" alt=""><img src="images/him.jpg?v=d56c6990" width="144" height="144" alt=""></span>Same freezers, every phone.</p>
-            <div class="phone"><img src="images/screen-vegetables-3.webp?v=33be84e6" width="780" height="1688" loading="lazy" alt="The freezer list, the same on both phones: only what has the Vegetables tag"></div>
+            <div class="phone"><img src="images/screen-vegetables-4.webp?v=b4ab9ba5" width="780" height="1688" loading="lazy" alt="The freezer list, the same on both phones: only what has the Vegetables tag, broccoli now 2"></div>
           </div>
           <div class="holder">
             <p><span class="faces"><img src="images/her.jpg?v=655859b0" width="144" height="144" alt=""><img src="images/him.jpg?v=d56c6990" width="144" height="144" alt=""></span>Two at the shop? Split up.</p>
-            <div class="phone"><img src="images/screen-shopping-dark-3.webp?v=31067a90" width="780" height="1688" loading="lazy" alt="The shopping list, the same on both phones, here with the dark theme"></div>
+            <div class="phone"><img src="images/screen-shopping-dark-4.webp?v=feca6b08" width="780" height="1688" loading="lazy" alt="The shopping list, the same on both phones, here with the dark theme: soy sauce, ginger and peas already taken, toilet paper and milk still to buy"></div>
           </div>
         </div>
       </div>
@@ -452,7 +454,7 @@ html { scroll-behavior: smooth; }
     </header>
     <article class="wrap text" id="privacy" data-title="Privacy policy · Froze Bro">
     <h1>Privacy policy</h1>
-    <p class="note">Last updated: 4 December 2026</p>
+    <p class="note">Last updated: 6 December 2026</p>
     <p class="draft"><strong>Draft.</strong> This text is not final, and the details in [BRACKETS] are still missing.</p>
     <p>This policy covers the Froze Bro app and this website. It follows the Swiss Federal Act on Data Protection (FADP) and the EU General Data Protection Regulation (GDPR).</p>
 
@@ -480,7 +482,7 @@ html { scroll-behavior: smooth; }
     <h3>Your household</h3>
     <p>Everyone in a household sees and can change the same freezer list and shopping list. The app doesn’t show who added or bought something. Members don’t see each other’s email address.</p>
     <h3>Recipes</h3>
-    <p>When you ask for recipes, we send an AI service the names, quantities, dates and tags of your foods, the names of the freezers they are in, your recipe options, the titles of recipes already shown and the app language. We never send your shopping list, your email or your account identifier. Nothing is sent if you don’t use recipes.</p>
+    <p>When you ask for recipes, we send an AI service the names, quantities, dates and tags of your foods, the names of the freezers they are in, your recipe options, the titles of the recipes already in your household’s list and the app language. We never send your shopping list, your email or your account identifier. Nothing is sent if you don’t use recipes. We store the recipes your household gets, so that everyone in it sees the same list. We also store when your household asked for recipes, to limit the number of searches a day.</p>
     <h3>Feedback</h3>
     <p>What you write in “Send feedback” reaches us by email, with the topic you chose. Your email address, your lists and technical information are not attached. The message stays in our mailbox.</p>
     <h3>Technical data</h3>
@@ -506,7 +508,9 @@ html { scroll-behavior: smooth; }
     <h2>How long we keep it</h2>
     <ul>
       <li><strong>Your lists and account:</strong> until you delete them. Inactive accounts are not deleted automatically.</li>
-      <li><strong>When you delete your account:</strong> your account, your email and the record of its code requests are deleted from our database at once. If you own the household, its freezer list and shopping list are deleted too. If you are a member of someone else’s household, what you added to its lists stays there.</li>
+      <li><strong>When you delete your account:</strong> your account, your email and the record of its code requests are deleted from our database at once. If you own the household, its freezer list, shopping list and recipes are deleted too. If you are a member of someone else’s household, what you added to its lists stays there.</li>
+      <li><strong>Recipe searches:</strong> when your household asked for recipes is kept only to count the searches of the last 24 hours, then deleted.</li>
+      <li><strong>Recipes:</strong> the last recipe list of your household is kept until a new list replaces it, or until the household is deleted.</li>
       <li><strong>Invitation codes:</strong> we keep old codes so that they are never used again. They contain no name or email.</li>
       <li><strong>Feedback:</strong> until we no longer need it, or until you ask us to delete it and we can identify your message.</li>
     </ul>
