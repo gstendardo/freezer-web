@@ -63,8 +63,16 @@ a:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border
 /* Header and footer */
 .site-header { padding-block: 20px; }
 .brand { display: inline-flex; align-items: center; gap: 14px; color: var(--text); font-size: 24px; font-weight: 700; text-decoration: none; }
-.logo { display: block; width: 64px; height: 64px; }
-.logo-bg { fill: var(--primary); }
+/* Logo: the image of the app's Welcome (ACC-02) in the app's dark colours (the site is dark). */
+.logo {
+  --logo-halo: #123A39; --logo-flake: #1D5654; --logo-line: #139E9E; --logo-body: #18221F;
+  display: block; width: auto; height: 72px; aspect-ratio: 240 / 202;
+}
+.logo-halo, .logo-box { fill: var(--logo-halo); }
+.logo-flake { stroke: var(--logo-flake); }
+.logo-line { stroke: var(--logo-line); }
+.logo-body { fill: var(--logo-body); }
+.logo-dots { fill: var(--logo-line); }
 .site-footer { border-top: 1px solid var(--line); padding-block: 28px; font-size: 15px; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
@@ -130,7 +138,7 @@ html:has(.pages article:target) { scroll-behavior: auto; scroll-padding-top: 160
 .hero { position: relative; overflow: hidden; background: #071213; }
 .hero header { position: relative; z-index: 3; padding: 28px clamp(24px, 5vw, 96px) 0; }
 .home .brand { gap: 20px; font-size: 32px; font-weight: 800; letter-spacing: -0.015em; }
-.home .logo { width: 96px; height: 96px; }
+.home .logo { height: 112px; }
 .hero header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .languages { position: relative; font-size: 16px; }
 .languages summary { padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgb(8 20 21 / 70%); cursor: pointer; list-style: none; white-space: nowrap; }
@@ -160,7 +168,7 @@ html:has(.pages article:target) { scroll-behavior: auto; scroll-padding-top: 160
 @media (max-width: 899px), (max-aspect-ratio: 5/4) {
   .hero { display: flex; flex-direction: column; }
   .hero header { padding-top: 20px; }
-  .home .logo { width: 64px; height: 64px; }
+  .home .logo { height: 72px; }
   .home .brand { gap: 14px; font-size: 26px; }
   .hero-text { padding-top: 44px; }
   .stage { order: 3; position: relative; margin-top: 36px; padding-bottom: 62vw; }
@@ -280,10 +288,19 @@ html { scroll-behavior: smooth; }
       </div>
       <header>
         <a class="brand" href="#top">
-        <svg class="logo" viewBox="0 0 100 100" width="96" height="96" aria-hidden="true">
-      <rect class="logo-bg" width="100" height="100" rx="24"/>
-      <path d="M50.00 50.00L50.00 22.00M50.00 37.00L43.00 30.00M50.00 37.00L57.00 30.00M50.00 29.00L45.50 24.50M50.00 29.00L54.50 24.50M50.00 50.00L74.25 36.00M61.26 43.50L63.82 33.94M61.26 43.50L70.82 46.06M68.19 39.50L69.83 33.35M68.19 39.50L74.33 41.15M50.00 50.00L74.25 64.00M61.26 56.50L70.82 53.94M61.26 56.50L63.82 66.06M68.19 60.50L74.33 58.85M68.19 60.50L69.83 66.65M50.00 50.00L50.00 78.00M50.00 63.00L57.00 70.00M50.00 63.00L43.00 70.00M50.00 71.00L54.50 75.50M50.00 71.00L45.50 75.50M50.00 50.00L25.75 64.00M38.74 56.50L36.18 66.06M38.74 56.50L29.18 53.94M31.81 60.50L30.17 66.65M31.81 60.50L25.67 58.85M50.00 50.00L25.75 36.00M38.74 43.50L29.18 46.06M38.74 43.50L36.18 33.94M31.81 39.50L25.67 41.15M31.81 39.50L30.17 33.35" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-    </svg>
+        <svg class="logo" viewBox="0 -12 240 202" width="133" height="112" aria-hidden="true">
+          <circle class="logo-halo" cx="110" cy="95" r="84"/>
+          <path class="logo-flake" d="M162.0 72.0L197.0 11.4M178.2 43.9L171.8 19.9M178.2 43.9L202.2 37.4M188.2 26.5L184.1 11.2M188.2 26.5L203.6 22.4M162.0 72.0L232.0 72.0M194.5 72.0L212.0 54.5M194.5 72.0L212.0 89.5M214.5 72.0L225.8 60.8M214.5 72.0L225.8 83.2M162.0 72.0L197.0 132.6M178.2 100.1L202.2 106.6M178.2 100.1L171.8 124.1M188.2 117.5L203.6 121.6M188.2 117.5L184.1 132.8M162.0 72.0L127.0 132.6M145.8 100.1L152.2 124.1M145.8 100.1L121.8 106.6M135.8 117.5L139.9 132.8M135.8 117.5L120.4 121.6M162.0 72.0L92.0 72.0M129.5 72.0L112.0 89.5M129.5 72.0L112.0 54.5M109.5 72.0L98.2 83.3M109.5 72.0L98.2 60.8M162.0 72.0L127.0 11.4M145.8 43.9L121.8 37.4M145.8 43.9L152.2 19.9M135.7 26.5L120.4 22.4M135.7 26.5L139.9 11.2" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <g class="logo-line" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect class="logo-body" x="62" y="22" width="96" height="146" rx="14" stroke-width="3"/>
+            <path d="M62 62H158M62 102H158M62 136H158M98 44H122M98 84H122M98 152H122"/>
+            <rect class="logo-box" x="72" y="92" width="24" height="20" rx="3"/>
+            <rect class="logo-box" x="100" y="95" width="22" height="17" rx="3"/>
+            <rect class="logo-body" x="52" y="106" width="116" height="26" rx="7"/>
+            <path d="M98 119H122"/>
+          </g>
+          <g class="logo-dots"><circle cx="36" cy="50" r="3"/><circle cx="30" cy="80" r="2"/><circle cx="40" cy="140" r="2.5"/><circle cx="196" cy="170" r="2.5"/></g>
+        </svg>
           <span>Froze Bro</span>
         </a>
         <nav class="menu" aria-label="Page">
@@ -444,10 +461,19 @@ html { scroll-behavior: smooth; }
   <div class="pages">
     <header class="site-header wrap">
       <a class="brand" href="#top">
-        <svg class="logo" viewBox="0 0 100 100" width="96" height="96" aria-hidden="true">
-      <rect class="logo-bg" width="100" height="100" rx="24"/>
-      <path d="M50.00 50.00L50.00 22.00M50.00 37.00L43.00 30.00M50.00 37.00L57.00 30.00M50.00 29.00L45.50 24.50M50.00 29.00L54.50 24.50M50.00 50.00L74.25 36.00M61.26 43.50L63.82 33.94M61.26 43.50L70.82 46.06M68.19 39.50L69.83 33.35M68.19 39.50L74.33 41.15M50.00 50.00L74.25 64.00M61.26 56.50L70.82 53.94M61.26 56.50L63.82 66.06M68.19 60.50L74.33 58.85M68.19 60.50L69.83 66.65M50.00 50.00L50.00 78.00M50.00 63.00L57.00 70.00M50.00 63.00L43.00 70.00M50.00 71.00L54.50 75.50M50.00 71.00L45.50 75.50M50.00 50.00L25.75 64.00M38.74 56.50L36.18 66.06M38.74 56.50L29.18 53.94M31.81 60.50L30.17 66.65M31.81 60.50L25.67 58.85M50.00 50.00L25.75 36.00M38.74 43.50L29.18 46.06M38.74 43.50L36.18 33.94M31.81 39.50L25.67 41.15M31.81 39.50L30.17 33.35" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-    </svg>
+        <svg class="logo" viewBox="0 -12 240 202" width="133" height="112" aria-hidden="true">
+          <circle class="logo-halo" cx="110" cy="95" r="84"/>
+          <path class="logo-flake" d="M162.0 72.0L197.0 11.4M178.2 43.9L171.8 19.9M178.2 43.9L202.2 37.4M188.2 26.5L184.1 11.2M188.2 26.5L203.6 22.4M162.0 72.0L232.0 72.0M194.5 72.0L212.0 54.5M194.5 72.0L212.0 89.5M214.5 72.0L225.8 60.8M214.5 72.0L225.8 83.2M162.0 72.0L197.0 132.6M178.2 100.1L202.2 106.6M178.2 100.1L171.8 124.1M188.2 117.5L203.6 121.6M188.2 117.5L184.1 132.8M162.0 72.0L127.0 132.6M145.8 100.1L152.2 124.1M145.8 100.1L121.8 106.6M135.8 117.5L139.9 132.8M135.8 117.5L120.4 121.6M162.0 72.0L92.0 72.0M129.5 72.0L112.0 89.5M129.5 72.0L112.0 54.5M109.5 72.0L98.2 83.3M109.5 72.0L98.2 60.8M162.0 72.0L127.0 11.4M145.8 43.9L121.8 37.4M145.8 43.9L152.2 19.9M135.7 26.5L120.4 22.4M135.7 26.5L139.9 11.2" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <g class="logo-line" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect class="logo-body" x="62" y="22" width="96" height="146" rx="14" stroke-width="3"/>
+            <path d="M62 62H158M62 102H158M62 136H158M98 44H122M98 84H122M98 152H122"/>
+            <rect class="logo-box" x="72" y="92" width="24" height="20" rx="3"/>
+            <rect class="logo-box" x="100" y="95" width="22" height="17" rx="3"/>
+            <rect class="logo-body" x="52" y="106" width="116" height="26" rx="7"/>
+            <path d="M98 119H122"/>
+          </g>
+          <g class="logo-dots"><circle cx="36" cy="50" r="3"/><circle cx="30" cy="80" r="2"/><circle cx="40" cy="140" r="2.5"/><circle cx="196" cy="170" r="2.5"/></g>
+        </svg>
         <span>Froze Bro</span>
       </a>
       <a href="#top">‹ Home</a>
